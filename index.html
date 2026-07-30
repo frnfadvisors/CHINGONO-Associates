@@ -1,0 +1,3208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+<meta name="theme-color" content="#14110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chingono">
+<meta name="description" content="Chingono &amp; Associates Estate Managers — private client portal for wills, estate administration, assets, livestock and the family tree.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<meta name="color-scheme" content="light">
+<title>Chingono &amp; Associates — Estate Managers</title>
+<style>
+/* ============================================================
+   CHINGONO & ASSOCIATES — DESIGN SYSTEM
+   Restrained Swiss private-bank register: ink, paper, bronze.
+   ============================================================ */
+:root{
+  --ink:#14110f;
+  --ink-2:#241f1c;
+  --ink-3:#3b3430;
+  --paper:#f8f6f2;
+  --paper-2:#f1ede6;
+  --paper-3:#e8e2d8;
+  --card:#ffffff;
+  --bronze:#8c6f47;
+  --bronze-2:#b8975f;
+  --bronze-3:#e5dac6;
+  --muted:#736a62;
+  --muted-2:#9b928a;
+  --line:rgba(20,17,15,.13);
+  --line-2:rgba(20,17,15,.07);
+  --ok:#4f6b46;
+  --warn:#9a6b2f;
+  --alert:#8f3a2f;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --shell:min(520px,100vw);
+  --nav-h:calc(58px + env(safe-area-inset-bottom));
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{background:#0e0c0b}
+body{
+  font-family:var(--sans);color:var(--ink);background:var(--paper);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overscroll-behavior-y:none;
+}
+body.admin{--paper:#f3f1ee;--paper-2:#eae7e2}
+#app{width:var(--shell);margin:0 auto;min-height:100vh;background:var(--paper);position:relative;overflow-x:hidden;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+::-webkit-scrollbar{width:0;height:0}
+
+/* ---------- type ---------- */
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);font-weight:600}
+.eyebrow.dim{color:var(--muted-2)}
+h1,h2,h3,h4{margin:0;font-weight:400;font-family:var(--serif);letter-spacing:-.01em}
+.display{font-family:var(--serif);font-size:30px;line-height:1.14;letter-spacing:-.02em}
+.display em{font-style:italic}
+.h-sec{font-family:var(--serif);font-size:22px;line-height:1.2}
+.h-card{font-family:var(--serif);font-size:17px;line-height:1.25}
+.body{font-size:14px;line-height:1.62;color:var(--muted)}
+.small{font-size:12.5px;line-height:1.55;color:var(--muted)}
+.tiny{font-size:11px;line-height:1.45;color:var(--muted-2)}
+.num{font-family:var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.strong{color:var(--ink)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* ---------- header ---------- */
+header#top{position:sticky;top:0;z-index:60;background:rgba(248,246,242,.92);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.topbar{height:56px;display:flex;align-items:center;gap:11px;padding:0 16px}
+.mark{height:20px;width:auto;flex:0 0 auto;display:block;margin-right:2px}
+.wordmark{line-height:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.wordmark img{height:18px;width:auto;display:block}
+.wordmark span{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-2)}
+body.admin .wordmark span{color:var(--bronze)}
+.topbar .sp{margin-left:auto}
+.iconbtn{width:36px;height:36px;display:grid;place-items:center;border-radius:2px;position:relative}
+.iconbtn:active{background:var(--paper-3)}
+.dot{position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--alert);
+  box-shadow:0 0 0 2px var(--paper)}
+.ctxbar{display:flex;align-items:center;gap:8px;padding:0 16px 9px;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted-2)}
+.ctxbar .pill{border:1px solid var(--line);padding:3px 8px;border-radius:999px;letter-spacing:.14em}
+.ctxbar .live{color:var(--ok)}
+.pulse{width:5px;height:5px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:5px;
+  animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+
+/* ---------- layout ---------- */
+main{padding:0 0 calc(var(--nav-h) + 20px)}
+.sec{padding:26px 16px 0}
+.sec.tight{padding-top:18px}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.sechead .eyebrow{margin-bottom:6px}
+.link{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);
+  border-bottom:1px solid var(--bronze-3);padding-bottom:2px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.row{display:flex;align-items:center;gap:12px}
+.col{display:flex;flex-direction:column}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{display:flex;flex-wrap:wrap;gap:7px}
+.scroller{display:flex;gap:11px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 4px;margin:0 -16px}
+.scroller>*{scroll-snap-align:start;flex:0 0 auto}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);padding:16px;position:relative}
+.card.flat{background:transparent;border-color:var(--line-2)}
+.card.ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.card.ink .body,.card.ink .small,.card.ink .tiny{color:rgba(248,246,242,.66)}
+.card.ink .eyebrow{color:var(--bronze-2)}
+.press{transition:transform .16s var(--ease),background .16s}
+.press:active{transform:scale(.985)}
+.stat{background:var(--card);border:1px solid var(--line);padding:13px 12px}
+.stat .k{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);margin-bottom:7px}
+.stat .v{font-family:var(--serif);font-size:21px;line-height:1}
+.stat .v small{font-size:11px;color:var(--muted);letter-spacing:0}
+.stat .d{font-size:10.5px;margin-top:5px;color:var(--muted)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:30px 18px 22px}
+.hero .veil{position:absolute;inset:0;opacity:.5}
+.hero .inner{position:relative}
+.hero .display{font-size:31px;margin:12px 0 12px}
+.hero .display em{color:var(--bronze-2)}
+.hero .body{color:rgba(248,246,242,.7);max-width:30ch}
+.hero .eyebrow{color:var(--bronze-2)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;
+  background:var(--ink);color:var(--paper);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  font-weight:600;border:1px solid var(--ink);transition:opacity .16s,transform .16s var(--ease)}
+.btn:active{transform:scale(.98);opacity:.9}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.onink{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.onink.ghost{background:transparent;color:var(--paper);border-color:rgba(248,246,242,.4)}
+.btn.bronze{background:var(--bronze);border-color:var(--bronze);color:#fff}
+.btn.sm{height:34px;padding:0 13px;font-size:9.5px;letter-spacing:.16em}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 11px;border:1px solid var(--line);
+  border-radius:999px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  background:var(--card);white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+  padding:3px 7px;border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:var(--ok);border-color:rgba(79,107,70,.3);background:rgba(79,107,70,.06)}
+.tag.warn{color:var(--warn);border-color:rgba(154,107,47,.3);background:rgba(154,107,47,.07)}
+.tag.alert{color:var(--alert);border-color:rgba(143,58,47,.28);background:rgba(143,58,47,.06)}
+.tag.bronze{color:var(--bronze);border-color:var(--bronze-3);background:rgba(140,111,71,.06)}
+
+/* ---------- progress ---------- */
+.bar{height:2px;background:var(--paper-3);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--bronze);transition:width .7s var(--ease)}
+.card.ink .bar{background:rgba(248,246,242,.2)}
+.card.ink .bar i{background:var(--bronze-2)}
+.ring{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-linecap:butt}
+.ringwrap{position:relative;display:grid;place-items:center}
+.ringwrap .lbl{position:absolute;text-align:center;font-family:var(--serif);font-size:19px;line-height:1}
+.ringwrap .lbl s{display:block;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-family:var(--sans);color:var(--muted-2);text-decoration:none;margin-top:3px}
+
+/* ---------- list rows ---------- */
+.list{background:var(--card);border:1px solid var(--line)}
+.list.plain{background:transparent;border:0}
+.item{display:flex;align-items:center;gap:12px;padding:14px 14px;border-bottom:1px solid var(--line-2);
+  width:100%;text-align:left;transition:background .14s}
+.item:last-child{border-bottom:0}
+.item:active{background:var(--paper-2)}
+.item .ic{width:34px;height:34px;flex:0 0 auto;border:1px solid var(--line);display:grid;place-items:center;
+  color:var(--bronze);background:var(--paper)}
+.item .tx{min-width:0;flex:1}
+.item .tx b{display:block;font-family:var(--serif);font-size:14.5px;font-weight:400;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .tx s{display:block;text-decoration:none;font-size:11.5px;color:var(--muted);margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .rt{margin-left:auto;text-align:right;flex:0 0 auto}
+.item .rt .v{font-family:var(--serif);font-size:14px;font-variant-numeric:tabular-nums}
+.item .rt .u{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-top:3px}
+.chev{color:var(--muted-2);flex:0 0 auto}
+.empty{padding:34px 18px;text-align:center;border:1px dashed var(--line);background:var(--paper-2)}
+
+/* ---------- avatars ---------- */
+.av{width:38px;height:38px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  background:var(--paper-3);color:var(--ink-3);font-family:var(--serif);font-size:14px;
+  border:1px solid var(--line)}
+.av.lg{width:60px;height:60px;font-size:21px}
+.av.sm{width:28px;height:28px;font-size:11px}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.dec{filter:grayscale(1);opacity:.85;border-style:dashed}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:10px;width:1px;background:var(--line)}
+.step{position:relative;padding:0 0 20px}
+.step .kn{position:absolute;left:-26px;top:2px;width:17px;height:17px;border-radius:50%;background:var(--paper);
+  border:1px solid var(--line);display:grid;place-items:center;color:var(--paper)}
+.step.done .kn{background:var(--ok);border-color:var(--ok)}
+.step.now .kn{background:var(--bronze);border-color:var(--bronze);box-shadow:0 0 0 4px rgba(140,111,71,.14)}
+.step h4{font-size:15px;margin-bottom:4px}
+.step.now h4{color:var(--bronze)}
+.step.todo h4{color:var(--muted-2)}
+
+/* ---------- family tree ---------- */
+#treewrap{position:relative;background:
+  linear-gradient(var(--paper-2),var(--paper-2)) padding-box;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  height:60vh;min-height:400px;overflow:hidden;touch-action:none;cursor:grab}
+#treewrap.grabbing{cursor:grabbing}
+#treewrap .weave{position:absolute;inset:0;opacity:.5;pointer-events:none}
+#treesvg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.treectl{position:absolute;right:11px;bottom:11px;display:flex;flex-direction:column;gap:1px;z-index:4;
+  border:1px solid var(--line);background:var(--card)}
+.treectl button{width:36px;height:36px;display:grid;place-items:center;border-bottom:1px solid var(--line-2)}
+.treectl button:last-child{border-bottom:0}
+.treectl button:active{background:var(--paper-2)}
+.treelegend{position:absolute;left:11px;top:11px;z-index:4;background:rgba(255,255,255,.9);
+  border:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:5px;
+  backdrop-filter:blur(6px)}
+.treelegend div{display:flex;align-items:center;gap:6px;font-size:9.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted)}
+.sw{width:9px;height:9px;border-radius:50%}
+.node{cursor:pointer}
+.node .plate{fill:#fff;stroke:rgba(20,17,15,.2)}
+.node.me .plate{stroke:var(--bronze);stroke-width:1.6}
+.node.dec .plate{fill:#f4f1ec;stroke-dasharray:3 3}
+.node.gap .plate{stroke:var(--warn);stroke-dasharray:4 3}
+.node .nm{font-family:var(--serif);font-size:11.5px;fill:var(--ink)}
+.node .dt{font-size:8.5px;fill:#9b928a;letter-spacing:.05em}
+.node .sh{font-size:8px;fill:var(--bronze);letter-spacing:.1em;font-weight:600}
+.node .init{font-family:var(--serif);font-size:12px;fill:#3b3430}
+.node:active .plate{fill:#fbf9f6}
+.edge{fill:none;stroke:rgba(20,17,15,.22);stroke-width:1}
+.edge.marr{stroke:var(--bronze);stroke-width:1.2}
+.edge.stirp{stroke-dasharray:3 3;stroke:var(--warn)}
+
+/* ---------- kraal / digital twin ---------- */
+#kraal{width:100%;display:block;background:#f2efe8;border:1px solid var(--line);touch-action:pan-y}
+.zone{stroke:rgba(20,17,15,.25);stroke-width:1}
+.zone.graze{fill:#e6e6d2}
+.zone.kraal{fill:#e8ded0}
+.zone.dip{fill:#dfe4e6}
+.zone.crop{fill:#eceadd}
+.water{fill:#c9d6da;stroke:#8fa4ab}
+.zlabel{font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;fill:#8a8175}
+.herd{cursor:pointer}
+.herd circle.hb{fill:#fff;stroke:var(--ink);stroke-width:1}
+.herd text{font-size:8.5px;font-family:var(--serif);fill:var(--ink)}
+.herd .halo{fill:rgba(140,111,71,.18);animation:pulse 3s infinite}
+
+/* ---------- forms ---------- */
+label.f{display:block;margin-bottom:13px}
+label.f>span{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);
+  margin-bottom:6px}
+.inp{width:100%;height:44px;padding:0 12px;background:var(--card);border:1px solid var(--line);border-radius:0;
+  font-size:14.5px;appearance:none}
+textarea.inp{height:92px;padding:11px 12px;line-height:1.5;resize:vertical}
+select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23736a62'/></svg>");
+  background-repeat:no-repeat;background-position:right 12px center}
+.inp:focus{outline:0;border-color:var(--bronze);box-shadow:inset 0 -1px 0 var(--bronze)}
+.seg{display:flex;border:1px solid var(--line);background:var(--card)}
+.seg button{flex:1;height:38px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  border-right:1px solid var(--line-2)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:var(--paper)}
+
+/* ---------- sheet / modal ---------- */
+#scrim{position:fixed;inset:0;background:rgba(14,12,11,.5);z-index:90;opacity:0;pointer-events:none;
+  transition:opacity .26s var(--ease);backdrop-filter:blur(2px)}
+#scrim.on{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:50%;transform:translate(-50%,100%);bottom:0;width:var(--shell);max-height:90vh;
+  background:var(--paper);z-index:95;transition:transform .32s var(--ease);display:flex;flex-direction:column;
+  border-top:2px solid var(--ink)}
+#sheet.on{transform:translate(-50%,0)}
+.sheethead{padding:13px 16px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;
+  background:var(--paper)}
+.sheethead .grab{position:absolute;left:50%;transform:translateX(-50%);top:5px;width:34px;height:3px;
+  background:var(--line);border-radius:2px}
+.sheetbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheetbody>.pad0{margin:-16px -16px 0}
+
+/* ---------- drawer ---------- */
+#drawer{position:fixed;top:0;bottom:0;left:50%;margin-left:calc(var(--shell)/-2);width:min(310px,84vw);
+  background:var(--ink);color:var(--paper);z-index:96;transform:translateX(-104%);
+  transition:transform .3s var(--ease);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#drawer.on{transform:translateX(0)}
+#drawer .dh{padding:20px 20px 18px;border-bottom:1px solid rgba(248,246,242,.14)}
+#drawer nav{flex:1;overflow-y:auto;padding:8px 0 16px}
+#drawer a,#drawer .dwl{display:flex;align-items:center;gap:13px;padding:12px 20px;font-size:13.5px;
+  color:rgba(248,246,242,.72);font-family:var(--serif);width:100%;text-align:left}
+#drawer a.on,#drawer .dwl.on{color:var(--paper);background:rgba(248,246,242,.06);
+  box-shadow:inset 2px 0 0 var(--bronze-2)}
+#drawer a .cnt,#drawer .dwl .cnt{margin-left:auto;font-family:var(--sans);font-size:10px;
+  letter-spacing:.1em;color:var(--bronze-2)}
+#drawer .dg{padding:16px 20px 8px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(248,246,242,.36)}
+#drawer .df{padding:16px 20px calc(20px + env(safe-area-inset-bottom));border-top:1px solid rgba(248,246,242,.14)}
+
+/* ---------- bottom nav ---------- */
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:var(--shell);height:var(--nav-h);
+  background:rgba(248,246,242,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);display:flex;z-index:70;padding-bottom:env(safe-area-inset-bottom)}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  color:var(--muted-2);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;position:relative}
+#nav button.on{color:var(--ink)}
+#nav button.on::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:22px;height:2px;
+  background:var(--bronze)}
+#nav button .bdg{position:absolute;top:6px;right:calc(50% - 17px);min-width:15px;height:15px;padding:0 4px;
+  border-radius:9px;background:var(--alert);color:#fff;font-size:9px;letter-spacing:0;display:grid;place-items:center}
+
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(var(--nav-h) + 14px);z-index:120;
+  background:var(--ink);color:var(--paper);padding:12px 16px;font-size:12.5px;max-width:calc(var(--shell) - 32px);
+  opacity:0;pointer-events:none;transition:all .26s var(--ease);border-left:2px solid var(--bronze-2)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- splash ---------- */
+#splash{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);display:grid;place-items:center;
+  transition:opacity 1.7s cubic-bezier(.36,0,.22,1),visibility 1.7s linear}
+#splash.off{opacity:0;visibility:hidden;pointer-events:none}
+#splash .s{text-align:center}
+#splash .lock{width:min(302px,76vw);height:auto;display:block;margin:0 auto;animation:fade 1.1s var(--ease);
+  transition:transform 2.4s cubic-bezier(.22,.61,.36,1)}
+#splash.off .lock{transform:scale(1.04)}
+#splash span,#splash i{transition:opacity .9s ease}
+#splash.off span,#splash.off i{opacity:0}
+#splash span{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(248,246,242,.42);
+  display:block;margin-top:18px}
+#splash i{display:block;margin:26px auto 0;width:70px;height:1px;background:rgba(248,246,242,.25);position:relative;
+  overflow:hidden}
+#splash i::after{content:"";position:absolute;inset:0;background:var(--bronze-2);animation:load 1.5s var(--ease) forwards}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fadein{animation:fade .32s var(--ease) both}
+.stagger>*{animation:fade .36s var(--ease) both}
+.stagger>*:nth-child(2){animation-delay:.04s}
+.stagger>*:nth-child(3){animation-delay:.08s}
+.stagger>*:nth-child(4){animation-delay:.12s}
+.stagger>*:nth-child(5){animation-delay:.16s}
+.stagger>*:nth-child(6){animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- misc ---------- */
+.kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-2);
+  font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv b{font-weight:400;color:var(--muted);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  flex:0 0 auto;padding-top:2px}
+.kv span{text-align:right;font-family:var(--serif);font-size:14px}
+.msg{max-width:80%;padding:11px 13px;font-size:13.5px;line-height:1.5;margin-bottom:9px;position:relative}
+.msg.them{background:var(--card);border:1px solid var(--line);margin-right:auto}
+.msg.me{background:var(--ink);color:var(--paper);margin-left:auto}
+.msg .t{display:block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.5;margin-top:6px}
+.composer{display:flex;gap:8px;align-items:flex-end;padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:var(--paper);position:sticky;bottom:0}
+.quote{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.55;color:var(--ink-3);
+  border-left:2px solid var(--bronze-3);padding-left:14px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:0}
+.thumb{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--paper-3);display:block}
+.ph{width:100%;aspect-ratio:4/3;background:var(--paper-3);display:grid;place-items:center;color:var(--muted-2)}
+.sparkwrap{height:44px}
+.bird{position:fixed;pointer-events:none;z-index:5;opacity:0}
+</style>
+</head>
+<body>
+
+<div id="splash"><div class="s">
+  <img class="lock" src="logo-dark.png" alt="Chingono &amp; Associates">
+  <span>Estate Managers · Harare · Bulawayo · Johannesburg</span>
+  <i></i>
+</div></div>
+
+<div id="app">
+  <header id="top">
+    <div class="topbar">
+      <button class="iconbtn" data-act="drawer" aria-label="Menu" style="margin-left:-8px">
+        <svg width="19" height="19" viewBox="0 0 19 19" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M1 4.5h17M1 9.5h17M1 14.5h12"/></svg>
+      </button>
+      <img class="mark" src="crest-ink.png" alt="">
+      <div class="wordmark">
+        <img src="word-line-ink.png" alt="Chingono">
+        <span id="wm-sub">Estate Managers</span>
+      </div>
+      <div class="sp"></div>
+      <button class="iconbtn" data-act="search" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="7.5" cy="7.5" r="5.5"/><path d="M11.6 11.6L16.5 16.5"/></svg>
+      </button>
+      <button class="iconbtn" data-act="alerts" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M4 7.6a5 5 0 0110 0c0 4 1.4 5 1.4 5H2.6S4 11.6 4 7.6z"/><path d="M7.2 15a1.9 1.9 0 003.6 0"/></svg>
+        <i class="dot" id="alertdot"></i>
+      </button>
+    </div>
+    <div class="ctxbar" id="ctxbar"></div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav id="nav"></nav>
+</div>
+
+<div id="scrim" data-act="close"></div>
+
+<aside id="drawer">
+  <div class="dh">
+    <img src="word-paper.png" alt="Chingono &amp; Associates"
+      style="width:142px;max-width:70%;height:auto;display:block;opacity:.92;margin-bottom:18px">
+    <div class="row" style="gap:11px">
+      <div class="av lg" id="dw-av">TC</div>
+      <div style="min-width:0">
+        <div class="h-card" style="color:var(--paper)" id="dw-name">—</div>
+        <div class="tiny" id="dw-role" style="color:rgba(248,246,242,.5);margin-top:3px">—</div>
+      </div>
+    </div>
+  </div>
+  <nav id="dw-nav"></nav>
+  <div class="df">
+    <button class="btn onink ghost full sm" data-act="switch">Switch perspective</button>
+    <div class="tiny" style="color:rgba(248,246,242,.34);margin-top:12px;line-height:1.5">
+      Chingono &amp; Associates Estate Managers<br>Harare · Bulawayo · Johannesburg
+    </div>
+  </div>
+</aside>
+
+<div id="sheet" role="dialog" aria-modal="true">
+  <div class="sheethead"><i class="grab"></i>
+    <div style="min-width:0;flex:1">
+      <div class="eyebrow" id="sh-eyebrow">—</div>
+      <div class="h-sec" id="sh-title" style="margin-top:4px">—</div>
+    </div>
+    <button class="iconbtn" data-act="close" aria-label="Close">
+      <svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="1.3">
+        <path d="M3 3l11 11M14 3L3 14"/></svg>
+    </button>
+  </div>
+  <div class="sheetbody" id="sh-body"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   CHINGONO & ASSOCIATES — ESTATE MANAGERS PWA
+   A single-file, installable progressive web app.
+   Isaiah 40:31 — "…they shall mount up with wings as eagles."
+   ============================================================ */
+
+/* ---------- tiny helpers ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = (n,c="R") => c+" "+Math.round(n).toLocaleString("en-ZA");
+const kmoney = n => n>=1e6 ? "R "+(n/1e6).toFixed(2)+"m" : n>=1e3 ? "R "+Math.round(n/1e3)+"k" : "R "+n;
+const pct = n => Math.round(n)+"%";
+const initials = n => n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const uid = p => p+"_"+Math.random().toString(36).slice(2,8);
+const today = new Date("2026-07-30T08:00:00");
+const dloc = () => { try{ return (typeof LANG==="function" ? LANG(S.lang).loc : "en-ZA"); }catch(e){ return "en-ZA"; } };
+const locDate = (x,o) => { try{ return x.toLocaleDateString(dloc(),o); }catch(e){ return x.toLocaleDateString("en-ZA",o); } };
+const fmtDate = d => { const x = new Date(d); return isNaN(x)?"—":locDate(x,{day:"2-digit",month:"short",year:"numeric"}); };
+const fmtShort = d => { const x = new Date(d); return isNaN(x)?"—":locDate(x,{day:"2-digit",month:"short"}); };
+const daysBetween = (a,b) => Math.round((new Date(b)-new Date(a))/864e5);
+const ago = d => { const n = daysBetween(d,today); return n<=0?"today":n===1?"yesterday":n<30?n+" days ago":n<365?Math.round(n/30)+" months ago":Math.round(n/365)+" yrs ago"; };
+const due = d => { const n = daysBetween(today,d); return n<0?{t:Math.abs(n)+"d overdue",k:"alert"}:n===0?{t:"due today",k:"warn"}:n<=7?{t:"in "+n+" days",k:"warn"}:{t:fmtShort(d),k:""}; };
+function toast(m,ms=2400){const t=$("#toast");t.textContent=(typeof T==="function"?T(m):m);t.classList.add("on");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("on"),ms);}
+function buzz(ms=8){ try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} }
+function download(name, text, mime="text/csv;charset=utf-8"){
+  try{
+    const a = document.createElement("a");
+    a.href = (window.URL && URL.createObjectURL)
+      ? URL.createObjectURL(new Blob([text],{type:mime}))
+      : "data:"+mime+","+encodeURIComponent(text);
+    a.download = name; a.click(); return true;
+  }catch(e){ return false; }
+}
+
+/* ---------- icon set (thin stroke, 20px grid) ---------- */
+const ICON = {
+  home:'<path d="M2.5 8.5L10 2.5l7.5 6v9h-15z"/><path d="M7.5 17.5v-6h5v6"/>',
+  scroll:'<path d="M4.5 2.5h11v15h-11z"/><path d="M7 6h6M7 9h6M7 12h4"/>',
+  estate:'<path d="M2.5 17.5h15M4.5 17.5V7l5.5-4.5L15.5 7v10.5"/><path d="M8.5 17.5v-5h3v5"/>',
+  tree:'<circle cx="10" cy="4" r="2"/><circle cx="5" cy="15.5" r="2"/><circle cx="15" cy="15.5" r="2"/><path d="M10 6v3.5H5v4M10 9.5h5v4"/>',
+  wallet:'<path d="M2.5 5.5h15v11h-15z"/><path d="M2.5 8.5h15"/><circle cx="13.5" cy="12.5" r="1.2"/>',
+  cow:'<path d="M3 8.5c0-2 1.5-3 3-3h8c1.5 0 3 1 3 3v3c0 2-1.5 4-3 4H6c-1.5 0-3-2-3-4z"/><path d="M6 5.5L4.5 2.5M14 5.5l1.5-3"/><circle cx="7.8" cy="10" r=".7"/><circle cx="12.2" cy="10" r=".7"/>',
+  users:'<circle cx="7" cy="7" r="2.6"/><path d="M2.5 16.5c0-2.6 2-4.4 4.5-4.4s4.5 1.8 4.5 4.4"/><path d="M13 5.2a2.6 2.6 0 010 5M14.5 12.4c1.8.4 3 2 3 4.1"/>',
+  check:'<path d="M4 10.5l4 4 8-9"/>',
+  clock:'<circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2"/>',
+  chat:'<path d="M2.5 5.5h15v9h-9l-4 3.5v-3.5h-2z"/>',
+  scale:'<path d="M10 2.5v15M4 17.5h12M10 5.5L4 8M10 5.5l6 2.5"/><path d="M1.5 8h5L4 13zM13.5 8h5L16 13z"/>',
+  book:'<path d="M3 3.5h5.5c1 0 1.5.6 1.5 1.5v12c0-.9-.5-1.5-1.5-1.5H3z"/><path d="M17 3.5h-5.5c-1 0-1.5.6-1.5 1.5v12c0-.9.5-1.5 1.5-1.5H17z"/>',
+  bell:'<path d="M5 8.2a5 5 0 0110 0c0 4 1.3 4.8 1.3 4.8H3.7S5 12.2 5 8.2z"/><path d="M8.2 15.5a1.9 1.9 0 003.6 0"/>',
+  plus:'<path d="M10 4v12M4 10h12"/>',
+  minus:'<path d="M4 10h12"/>',
+  upload:'<path d="M10 14V3.5M6 7l4-3.5L14 7"/><path d="M3 13v3.5h14V13"/>',
+  doc:'<path d="M5 2.5h6l4 4v11H5z"/><path d="M11 2.5v4h4"/>',
+  pin:'<path d="M10 18s6-6 6-10a6 6 0 10-12 0c0 4 6 10 6 10z"/><circle cx="10" cy="8" r="2.2"/>',
+  phone:'<path d="M5 3h3l1.5 4-2 1.5a9 9 0 004 4L13 10.5l4 1.5v3a1.5 1.5 0 01-1.7 1.5C9 16 4 11 3.5 4.7A1.5 1.5 0 015 3z"/>',
+  mail:'<path d="M2.5 5h15v10h-15z"/><path d="M2.5 5.5L10 11l7.5-5.5"/>',
+  grid:'<path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z"/>',
+  pipeline:'<path d="M3 5h14M3 10h9M3 15h11"/><circle cx="15.5" cy="10" r="1.6"/><circle cx="16.5" cy="15" r="1.6"/>',
+  briefcase:'<path d="M2.5 6.5h15v10h-15z"/><path d="M7 6.5V4h6v2.5"/><path d="M2.5 10.5h15"/>',
+  chart:'<path d="M3 17V8M8 17V3.5M13 17v-6M18 17h-16"/>',
+  shield:'<path d="M10 2.5l6 2v5.5c0 4-3 6.5-6 7.5-3-1-6-3.5-6-7.5V4.5z"/><path d="M7.5 9.8L9.6 12l3.4-3.6"/>',
+  cog:'<circle cx="10" cy="10" r="2.6"/><path d="M10 2v2.2M10 15.8V18M2 10h2.2M15.8 10H18M4.6 4.6l1.6 1.6M13.8 13.8l1.6 1.6M15.4 4.6l-1.6 1.6M6.2 13.8l-1.6 1.6"/>',
+  out:'<path d="M8 3.5H4v13h4"/><path d="M11 6.5l3.5 3.5L11 13.5M6.5 10h8"/>',
+  camera:'<path d="M2.5 6.5h3l1.5-2h6l1.5 2h3v9h-15z"/><circle cx="10" cy="11" r="2.8"/>',
+  share:'<circle cx="15" cy="4.5" r="2"/><circle cx="5" cy="10" r="2"/><circle cx="15" cy="15.5" r="2"/><path d="M13.2 5.5L6.8 9M6.8 11l6.4 3.5"/>',
+  heart:'<path d="M10 16.5S3 12.4 3 7.9A3.9 3.9 0 0110 5.6 3.9 3.9 0 0117 7.9c0 4.5-7 8.6-7 8.6z"/>',
+  eye:'<path d="M1.5 10S4.8 4.5 10 4.5 18.5 10 18.5 10 15.2 15.5 10 15.5 1.5 10 1.5 10z"/><circle cx="10" cy="10" r="2.4"/>',
+  edit:'<path d="M13.5 3.2l3.3 3.3L7 16.3 3 17.3l1-4z"/>',
+  trash:'<path d="M4 6h12M8 6V3.5h4V6M6 6v11h8V6"/>',
+  bird:'<path d="M2.5 12.5c4 0 6-1.5 7.5-4S13 4 15.5 4c1 0 2 .5 2 1.5S16 8 14 8.5c1.5 2-1 6-5 6-3 0-5.5-1-6.5-2z"/><circle cx="15.2" cy="5.4" r=".5" fill="currentColor"/>'
+};
+const ico = (n,s=18,w=1.2) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICON[n]||""}</svg>`;
+const chev = `<svg class="chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 3l4.5 4L5 11"/></svg>`;
+
+/* ============================================================
+   1. DATA  —  Estate Late Josiah Rufaro Moyo (demo dataset)
+   ============================================================ */
+const SEED = {
+  firm:{ name:"Chingono & Associates", sub:"Estate Managers", tel:"+27 11 123 4567",
+         mail:"estates@chingono.co.za", offices:"Harare · Bulawayo · Johannesburg" },
+  user:{ id:"u_tendai", name:"Tendai Moyo", role:"client", capacity:"Heir & nominated executor",
+         email:"tendai.moyo@gmail.com", tel:"+27 82 555 0147", matter:"E-2026/0418" },
+  admin:{ id:"u_grace", name:"Adv. Grace Chingono", role:"admin", capacity:"Senior Estate Practitioner",
+          email:"grace@chingono.co.za", tel:"+27 11 123 4567" },
+  estate:{
+    ref:"E-2026/0418", master:"Master of the High Court, Johannesburg",
+    deceased:"Josiah Rufaro Moyo", born:"1938-04-11", died:"2025-11-02",
+    idNo:"380411 5124 08 3", domicile:"Borrowdale, Harare",
+    willDate:"2021-06-14", willReviewed:"2021-06-14",
+    marital:"Married in community of property to Esther Nyasha Moyo",
+    attorney:"Adv. Grace Chingono", paralegal:"Mr. Bongani Dube",
+    account:"Estate Late J R Moyo · Std Bank 062 441 887",
+    steps:[
+      {t:"Estate reported to the Master",d:"Death notice, will and inventory lodged with the Master of the High Court.",on:"2025-11-19",s:"done"},
+      {t:"Letters of Executorship issued",d:"The Master appointed the executor and issued Letters of Executorship.",on:"2025-12-08",s:"done"},
+      {t:"Section 29 notice advertised",d:"Notice to creditors and debtors published in the Gazette and a local newspaper.",on:"2026-01-16",s:"done"},
+      {t:"Estate late bank account opened",d:"A dedicated account was opened so estate money is kept separate.",on:"2026-02-03",s:"done"},
+      {t:"Assets collected and valued",d:"Property, accounts, vehicles and livestock are being inventoried and independently valued.",on:"2026-07-30",s:"now"},
+      {t:"Liabilities and taxes settled",d:"Creditors, the funeral account, SARS and the Master's fees are paid from the estate.",on:"",s:"todo"},
+      {t:"Liquidation & Distribution account lodged",d:"A full account of what came in, what went out and what each heir receives.",on:"",s:"todo"},
+      {t:"Account open for inspection (21 days)",d:"The account lies open at the Master's office and the local magistrate for objections.",on:"",s:"todo"},
+      {t:"Distribution to heirs and transfer",d:"Cash is paid out and immovable property is transferred into the heirs' names.",on:"",s:"todo"},
+      {t:"Estate finalised and closed",d:"Filing slip received from the Master. The administration is complete.",on:"",s:"todo"}
+    ]
+  },
+
+  /* ---- family: people + unions (per stirpes aware) ---- */
+  people:[
+    {id:"p1", n:"Josiah Rufaro Moyo", s:"m", b:"1938-04-11", d:"2025-11-02", role:"Deceased · Testator",
+      idNo:"380411 5124 08 3", note:"Cattleman, teacher and founder of Rufaro Farm, Mazowe.", stories:2},
+    {id:"p2", n:"Esther Nyasha Moyo", s:"f", b:"1944-09-30", role:"Surviving spouse", idNo:"440930 0881 08 2",
+      note:"Married in community of property, 1966.", tel:"+263 77 412 8890"},
+    {id:"p3", n:"Tendai Moyo", s:"m", b:"1968-02-17", role:"Eldest son · Nominated executor", me:true,
+      idNo:"680217 5390 08 1", tel:"+27 82 555 0147", email:"tendai.moyo@gmail.com"},
+    {id:"p4", n:"Rudo Moyo", s:"f", b:"1971-07-05", role:"Daughter-in-law"},
+    {id:"p5", n:"Chipo Moyo-Ncube", s:"f", b:"1971-11-22", role:"Daughter", idNo:"711122 0442 08 7", tel:"+27 83 220 9114"},
+    {id:"p6", n:"Sipho Ncube", s:"m", b:"1969-05-14", role:"Son-in-law"},
+    {id:"p7", n:"Tapiwa Moyo", s:"m", b:"1974-03-09", d:"2019-08-21", role:"Son (predeceased)",
+      note:"Died before his father — his share passes to his children by representation."},
+    {id:"p8", n:"Memory Moyo", s:"f", b:"1976-12-01", role:"Widow of Tapiwa"},
+    {id:"p9", n:"Rumbidzai Moyo", s:"f", b:"1979-06-28", role:"Daughter", idNo:"790628 0117 08 4"},
+    {id:"p10", n:"Simba Moyo", s:"m", b:"1983-10-03", role:"Youngest son", idNo:"831003 5228 08 9"},
+    {id:"p11", n:"Linda Moyo", s:"f", b:"1986-01-19", role:"Daughter-in-law"},
+    {id:"p12", n:"Nyasha Moyo", s:"f", b:"1996-04-02", role:"Grandchild"},
+    {id:"p13", n:"Farai Moyo", s:"m", b:"1999-09-16", role:"Grandchild"},
+    {id:"p14", n:"Kudzai Moyo", s:"m", b:"2004-05-27", role:"Grandchild"},
+    {id:"p15", n:"Thandiwe Ncube", s:"f", b:"2000-08-08", role:"Grandchild"},
+    {id:"p16", n:"Bongani Ncube", s:"m", b:"2003-02-25", role:"Grandchild"},
+    {id:"p17", n:"Rutendo Moyo", s:"f", b:"2002-07-14", role:"Grandchild · Heir by representation"},
+    {id:"p18", n:"Tafara Moyo", s:"m", b:"2006-11-30", role:"Grandchild · Heir by representation"},
+    {id:"p19", n:"Anesu Moyo", s:"f", b:"2010-03-21", role:"Grandchild"},
+    {id:"p20", n:"Panashe Moyo", s:"m", b:"2014-12-09", role:"Grandchild"}
+  ],
+  unions:[
+    {id:"n1", a:"p1", b:"p2", m:true, on:"1966-08-20", kids:["p3","p5","p7","p9","p10"]},
+    {id:"n2", a:"p3", b:"p4", m:true, on:"1994-11-12", kids:["p12","p13","p14"]},
+    {id:"n3", a:"p5", b:"p6", m:true, on:"1998-04-04", kids:["p15","p16"]},
+    {id:"n4", a:"p7", b:"p8", m:true, on:"2000-09-02", kids:["p17","p18"]},
+    {id:"n5", a:"p9", b:null, m:false, kids:["p19"]},
+    {id:"n6", a:"p10", b:"p11", m:true, on:"2012-06-16", kids:["p20"]}
+  ],
+  /* heirs of residue under the will: the five children, per stirpes */
+  residueHeirs:["p3","p5","p7","p9","p10"],
+  stories:[
+    {id:"s1", p:"p1", t:"The first ten head", by:"Tendai Moyo", on:"2026-03-11",
+      x:"Baba bought his first ten Mashona heifers in 1971 with money saved from teaching. He said a man who counts his cattle every evening never loses his way."},
+    {id:"s2", p:"p1", t:"Sunday mornings at the kraal", by:"Chipo Moyo-Ncube", on:"2026-05-02",
+      x:"He would take all five of us to the kraal before church. We learned every animal by its ears."},
+    {id:"s3", p:"p2", t:"Amai's kitchen", by:"Rumbidzai Moyo", on:"2026-06-19",
+      x:"Nobody left that house hungry. Not once in fifty years."},
+    {id:"s4", p:"p7", t:"Brother Tapiwa", by:"Tendai Moyo", on:"2026-04-30",
+      x:"Tapiwa kept the farm records by hand in a blue exercise book. Those books are the reason we can prove the herd today."}
+  ],
+  invites:[
+    {id:"i1", to:"thandiwe.ncube@outlook.com", p:"p15", on:"2026-07-12", s:"accepted"},
+    {id:"i2", to:"+263 77 890 4412", p:"p8", on:"2026-07-20", s:"pending"},
+    {id:"i3", to:"farai.m99@gmail.com", p:"p13", on:"2026-07-26", s:"pending"}
+  ],
+
+  /* ---- assets & liabilities ---- */
+  assets:[
+    {id:"a1", k:"Immovable", n:"Stand 4471 Borrowdale, Harare", d:"Family residence · Deed 2214/1979", v:4850000, st:"Valued", ic:"estate"},
+    {id:"a2", k:"Immovable", n:"Rufaro Farm, Mazowe (Portion 3)", d:"186 ha · Deed 1123/1998", v:7200000, st:"Valuation pending", ic:"estate"},
+    {id:"a3", k:"Account", n:"Standard Bank cheque account", d:"···· 4471 · closed and transferred", v:184320, st:"Collected", ic:"wallet"},
+    {id:"a4", k:"Account", n:"FNB 32-day savings", d:"···· 8802", v:642100, st:"Collected", ic:"wallet"},
+    {id:"a5", k:"Policy", n:"Old Mutual endowment", d:"Policy 55-441-982 · estate as beneficiary", v:1150000, st:"Claim lodged", ic:"shield"},
+    {id:"a6", k:"Investment", n:"ZSE share portfolio", d:"Delta, Econet, Innscor · Broker: IH Securities", v:918750, st:"Valued", ic:"chart"},
+    {id:"a7", k:"Vehicle", n:"Toyota Land Cruiser 79", d:"2016 · ADZ 4471 · odometer 214 800", v:735000, st:"Valued", ic:"briefcase"},
+    {id:"a8", k:"Vehicle", n:"Massey Ferguson 385 tractor", d:"2009 · farm implement", v:295000, st:"Valued", ic:"briefcase"},
+    {id:"a9", k:"Livestock", n:"Livestock register (4 herds)", d:"189 animals · see register", v:1547500, st:"Counted 14 Jul", ic:"cow", link:"#/livestock"},
+    {id:"a10", k:"Movable", n:"Household goods & effects", d:"Inventory annexure B", v:212000, st:"Listed", ic:"grid"},
+    {id:"a11", k:"Cash", n:"EcoCash / mobile wallet", d:"+263 77 412 0018", v:14260, st:"Collected", ic:"phone"},
+    {id:"a12", k:"Claim", n:"Arrear rentals — Cottage, Stand 4471", d:"Tenant: N. Kamba · 4 months", v:38000, st:"In recovery", ic:"clock"}
+  ],
+  liabs:[
+    {n:"Mortgage balance — Stand 4471", v:612400, st:"To be settled"},
+    {n:"Funeral account — Doves", v:96500, st:"Paid"},
+    {n:"SARS income tax to date of death", v:143800, st:"Assessment awaited"},
+    {n:"Master's fees", v:7000, st:"Paid"},
+    {n:"Executor's remuneration (3.5%)", v:0, st:"Calculated on account"},
+    {n:"Farm creditors — feed & dip", v:71250, st:"Verified"},
+    {n:"Advertising & sundries", v:11400, st:"Paid"}
+  ],
+
+  /* ---- livestock ---- */
+  herds:[
+    {id:"h1", n:"Rufaro Main Herd", sp:"Cattle", breed:"Mashona × Brahman", cnt:84, val:1092000, zone:"Kraal 1",
+      x:150, y:196, brand:"JRM 4", note:"Core breeding herd. Brand JRM on the left rump.",
+      moves:[{on:"2026-07-14",t:"Count verified",n:"84 head counted by valuer S. Mabhena"},
+             {on:"2026-06-02",t:"Births",n:"+6 calves (4 heifers, 2 bulls)"},
+             {on:"2026-04-18",t:"Loss",n:"−1 cow, tick-borne disease, reported to police"},
+             {on:"2026-03-09",t:"Transfer in",n:"+3 heifers from Camp 3 flock"}]},
+    {id:"h2", n:"Nguni Breeding Group", sp:"Cattle", breed:"Nguni", cnt:31, val:341000, zone:"Camp 2",
+      x:344, y:112, brand:"JRM 7", note:"Registered stud animals; papers with the Nguni Society.",
+      moves:[{on:"2026-07-14",t:"Count verified",n:"31 head"},{on:"2026-05-21",t:"Births",n:"+2 calves"}]},
+    {id:"h3", n:"Chikomba Goat Flock", sp:"Goats", breed:"Matabele indigenous", cnt:46, val:82800, zone:"Camp 1",
+      x:262, y:262, brand:"Ear notch L",
+      moves:[{on:"2026-07-14",t:"Count verified",n:"46 head"},{on:"2026-06-30",t:"Births",n:"+9 kids"},
+             {on:"2026-05-04",t:"Distribution hold",n:"Flagged for Amai's usufruct"}]},
+    {id:"h4", n:"Sheep Flock", sp:"Sheep", breed:"Dorper", cnt:28, val:31700, zone:"Camp 3",
+      x:410, y:240, brand:"Ear tag 200–”",
+      moves:[{on:"2026-07-14",t:"Count verified",n:"28 head"},{on:"2026-02-11",t:"Sale",n:"−6 wethers sold, R14 400 to estate account"}]}
+  ],
+  zones:[
+    {t:"Homestead", k:"crop", x:34, y:40, w:96, h:64},
+    {t:"Kraal 1 — main", k:"kraal", x:98, y:150, w:110, h:96},
+    {t:"Grazing camp 1", k:"graze", x:214, y:214, w:118, h:106},
+    {t:"Grazing camp 2", k:"graze", x:262, y:62, w:150, h:112},
+    {t:"Grazing camp 3", k:"graze", x:346, y:196, w:114, h:112},
+    {t:"Dip tank", k:"dip", x:150, y:262, w:52, h:34},
+    {t:"Maize lands", k:"crop", x:34, y:300, w:104, h:64}
+  ],
+  waters:[{t:"Borehole & trough", x:230, y:180},{t:"Dam", x:398, y:120},{t:"Trough — camp 3", x:366, y:296}],
+
+  /* ---- documents ---- */
+  docs:[
+    {id:"d1", n:"Last Will & Testament", d:"Signed 14 Jun 2021 · 2 witnesses", k:"Will", st:"ok", on:"2025-11-14", sz:"1.2 MB"},
+    {id:"d2", n:"Death Notice (J294)", d:"Lodged with the Master", k:"Master", st:"ok", on:"2025-11-19", sz:"340 KB"},
+    {id:"d3", n:"Letters of Executorship", d:"Reference 021446/2025", k:"Master", st:"ok", on:"2025-12-08", sz:"210 KB"},
+    {id:"d4", n:"Inventory (J243)", d:"Signature required from you", k:"Master", st:"action", on:"2026-07-08", sz:"620 KB"},
+    {id:"d5", n:"Certified ID — Kudzai Moyo", d:"Outstanding · needed for distribution", k:"Identity", st:"missing", on:"", sz:""},
+    {id:"d6", n:"Marriage certificate", d:"Moyo / Nyasha · 20 Aug 1966", k:"Identity", st:"ok", on:"2025-11-19", sz:"180 KB"},
+    {id:"d7", n:"Title Deed 2214/1979", d:"Stand 4471 Borrowdale", k:"Property", st:"ok", on:"2026-01-22", sz:"2.4 MB"},
+    {id:"d8", n:"Title Deed 1123/1998", d:"Rufaro Farm, Mazowe", k:"Property", st:"ok", on:"2026-01-22", sz:"2.9 MB"},
+    {id:"d9", n:"Livestock valuation report", d:"S. Mabhena & Co · 14 Jul 2026", k:"Valuation", st:"ok", on:"2026-07-16", sz:"3.1 MB"},
+    {id:"d10", n:"Sworn valuation — Stand 4471", d:"Requested from valuer", k:"Valuation", st:"pending", on:"", sz:""},
+    {id:"d11", n:"Bank statements — Std Bank", d:"Nov 2024 – Nov 2025", k:"Financial", st:"ok", on:"2026-02-10", sz:"1.6 MB"},
+    {id:"d12", n:"Draft Liquidation & Distribution account", d:"In preparation by our office", k:"Master", st:"pending", on:"", sz:""}
+  ],
+
+  /* ---- tasks ---- */
+  tasks:[
+    {id:"t1", n:"Sign and return the Inventory (J243)", d:"Requires your signature as nominated executor.", due:"2026-08-04", who:"client", st:"open", pri:"high"},
+    {id:"t2", n:"Upload certified ID for Kudzai Moyo", d:"The Master requires certified copies for every heir.", due:"2026-08-11", who:"client", st:"open", pri:"high"},
+    {id:"t3", n:"Confirm livestock brand marks", d:"Verify JRM 4 and JRM 7 against the valuer's report.", due:"2026-08-18", who:"client", st:"open", pri:"normal"},
+    {id:"t4", n:"Complete the family tree", d:"3 relatives are missing dates of birth.", due:"2026-08-25", who:"client", st:"open", pri:"normal"},
+    {id:"t5", n:"Attend valuation of Rufaro Farm", d:"Valuer on site 06 Aug, 09:00.", due:"2026-08-06", who:"client", st:"open", pri:"normal"},
+    {id:"t6", n:"Provide Old Mutual policy schedule", d:"Received with thanks.", due:"2026-07-15", who:"client", st:"done", pri:"normal"},
+    {id:"t7", n:"Obtain SARS assessment to date of death", d:"Follow up with SARS estates desk.", due:"2026-08-14", who:"firm", st:"open", pri:"high"},
+    {id:"t8", n:"Draft the L&D account", d:"Once all valuations are in.", due:"2026-09-01", who:"firm", st:"open", pri:"normal"}
+  ],
+
+  /* ---- messages ---- */
+  msgs:[
+    {who:"them", n:"Adv. Grace Chingono", at:"2026-07-24T09:12", x:"Good morning Mr Moyo. The livestock valuation came back at R1 547 500 for all 189 animals. That is higher than our first estimate, which is good news for the residue."},
+    {who:"me", at:"2026-07-24T09:41", x:"Thank you Advocate. Does that change what Amai receives?"},
+    {who:"them", n:"Adv. Grace Chingono", at:"2026-07-24T10:05", x:"Her half share of the joint estate grows with it, yes. The goat flock is also held under her usufruct, so those 46 animals stay with her during her lifetime."},
+    {who:"them", n:"Adv. Grace Chingono", at:"2026-07-28T14:30", x:"Two items still outstanding: the signed Inventory (J243), and a certified ID for Kudzai. Both are in your Tasks."},
+    {who:"me", at:"2026-07-29T07:58", x:"I will sign the inventory this week. Kudzai is at university in Cape Town — I'll ask him to certify at a police station there."},
+    {who:"them", n:"Adv. Grace Chingono", at:"2026-07-29T08:15", x:"That is perfectly acceptable. A SAPS certification is fine. Once both are in, we move to settling liabilities."}
+  ],
+
+  /* ---- insights / resources ---- */
+  reads:[
+    {t:"What 'per stirpes' actually means for your children", k:"Estate law", on:"2026-07-18", min:4,
+      x:"When a child dies before the parent, their share does not fall away — it passes down to their own children. We explain how the rule works in practice."},
+    {t:"Livestock in a deceased estate: counting, branding, proving", k:"Livestock", on:"2026-07-02", min:6,
+      x:"Cattle are the hardest asset in an African estate to prove and the easiest to lose. A practical guide to inventory and brand records."},
+    {t:"Why your will should be reviewed every year", k:"Wills", on:"2026-06-11", min:3,
+      x:"Marriage, birth, death, a new farm, a new country of residence — five events that make a will out of date overnight."},
+    {t:"The Liquidation & Distribution account, explained plainly", k:"Administration", on:"2026-05-27", min:7,
+      x:"The single most important document in the administration of an estate, in language you can read at the kitchen table."},
+    {t:"Cross-border estates: Zimbabwe and South Africa", k:"Cross-border", on:"2026-05-04", min:8,
+      x:"Where assets sit in two countries, two Masters may be involved. How we sequence the work to avoid double duty."}
+  ],
+  notifs:[
+    {t:"Inventory awaiting your signature", d:"Due 04 Aug", on:"2026-07-29T08:16", k:"alert"},
+    {t:"Livestock valuation report uploaded", d:"S. Mabhena & Co", on:"2026-07-16T11:02", k:"ok"},
+    {t:"Farai Moyo was invited to the family tree", d:"Invitation pending", on:"2026-07-26T18:40", k:"bronze"},
+    {t:"Message from Adv. Grace Chingono", d:"Two items outstanding", on:"2026-07-28T14:30", k:"warn"}
+  ],
+
+  /* ---- ADMIN CRM: the practice book ---- */
+  matters:[
+    {ref:"E-2026/0418", est:"Estate Late J R Moyo", cl:"Tendai Moyo", val:17787930, stage:5, st:"On track",
+      att:"G. Chingono", opened:"2025-11-19", act:"2026-07-29", risk:"low", docs:2, msgs:0, tree:82},
+    {ref:"E-2026/0402", est:"Estate Late N Sibanda", cl:"Precious Sibanda", val:3120000, stage:7, st:"Awaiting Master",
+      att:"G. Chingono", opened:"2025-09-04", act:"2026-07-27", risk:"low", docs:0, msgs:2, tree:64},
+    {ref:"E-2026/0431", est:"Estate Late A M Dlamini", cl:"Sanele Dlamini", val:9640000, stage:3, st:"Documents outstanding",
+      att:"B. Dube", opened:"2026-02-11", act:"2026-07-21", risk:"high", docs:5, msgs:3, tree:31},
+    {ref:"E-2026/0445", est:"Estate Late F Chirwa", cl:"Miriam Chirwa", val:1480000, stage:2, st:"Reporting",
+      att:"B. Dube", opened:"2026-05-30", act:"2026-07-28", risk:"med", docs:3, msgs:1, tree:18},
+    {ref:"E-2025/0377", est:"Estate Late P Nkomo", cl:"Thulani Nkomo", val:22450000, stage:8, st:"Open for inspection",
+      att:"G. Chingono", opened:"2025-03-12", act:"2026-07-15", risk:"med", docs:1, msgs:0, tree:91},
+    {ref:"E-2026/0451", est:"Estate Late R Mutasa", cl:"Kudakwashe Mutasa", val:5310000, stage:4, st:"On track",
+      att:"G. Chingono", opened:"2026-06-18", act:"2026-07-29", risk:"low", docs:2, msgs:1, tree:47},
+    {ref:"L-2026/0088", est:"Moyo Family Trust (living)", cl:"Tendai Moyo", val:6900000, stage:1, st:"Drafting deed",
+      att:"G. Chingono", opened:"2026-07-06", act:"2026-07-24", risk:"low", docs:1, msgs:0, tree:82},
+    {ref:"E-2025/0298", est:"Estate Late S Banda", cl:"Grace Banda", val:870000, stage:10, st:"Closed",
+      att:"B. Dube", opened:"2024-11-02", act:"2026-06-04", risk:"low", docs:0, msgs:0, tree:100}
+  ],
+  queue:[
+    {ref:"E-2026/0418", n:"Inventory (J243) — signed copy", cl:"Tendai Moyo", on:"2026-07-29", k:"Master"},
+    {ref:"E-2026/0431", n:"Certified ID — S. Dlamini", cl:"Sanele Dlamini", on:"2026-07-28", k:"Identity"},
+    {ref:"E-2026/0445", n:"Death certificate (re-scan)", cl:"Miriam Chirwa", on:"2026-07-28", k:"Master"},
+    {ref:"E-2026/0431", n:"Bond statement — Nedbank", cl:"Sanele Dlamini", on:"2026-07-26", k:"Financial"},
+    {ref:"E-2026/0451", n:"Sworn valuation — Stand 118", cl:"K. Mutasa", on:"2026-07-25", k:"Valuation"}
+  ],
+  activity:[
+    {on:"2026-07-29T08:15", w:"G. Chingono", x:"Replied to Tendai Moyo on E-2026/0418"},
+    {on:"2026-07-29T07:40", w:"System", x:"Family tree updated — 2 stories added on E-2026/0418"},
+    {on:"2026-07-28T16:22", w:"B. Dube", x:"Advertised s29 notice for E-2026/0445"},
+    {on:"2026-07-28T11:05", w:"G. Chingono", x:"Requested SARS assessment for E-2026/0418"},
+    {on:"2026-07-27T15:47", w:"System", x:"Invitation accepted — Thandiwe Ncube joined the Moyo tree"},
+    {on:"2026-07-27T09:30", w:"B. Dube", x:"Uploaded livestock valuation to E-2026/0418"},
+    {on:"2026-07-24T13:12", w:"G. Chingono", x:"Opened matter L-2026/0088 — Moyo Family Trust"}
+  ],
+  engagement:[
+    {m:"Feb",v:22},{m:"Mar",v:38},{m:"Apr",v:41},{m:"May",v:57},{m:"Jun",v:73},{m:"Jul",v:96}
+  ]
+};
+
+/* ---------- state (persisted where the browser allows) ---------- */
+let S = null;
+const KEY = "chingono.v2";
+function load(){
+  try{ const r = localStorage.getItem(KEY); if(r){ S = JSON.parse(r); return; } }catch(e){}
+  S = JSON.parse(JSON.stringify(SEED));
+  S.mode = "client"; S.route = "#/"; S.seenAlerts = false;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function reset(){ try{ localStorage.removeItem(KEY); }catch(e){} location.reload(); }
+load();
+if(!S.mode) S.mode = "client";
+/* the language each family actually speaks — the practice needs to see this */
+const CLIENT_LANGS = {"E-2026/0418":"Shona","E-2026/0402":"Ndebele","E-2026/0431":"Ndebele",
+  "E-2026/0445":"Chewa","E-2025/0377":"Shona","E-2026/0451":"Shona","L-2026/0088":"English",
+  "E-2025/0298":"Tonga"};
+S.matters.forEach(m=>{ if(!m.lang) m.lang = CLIENT_LANGS[m.ref] || "English"; });
+if(S.matters[2] && S.matters[2].zsl === undefined) S.matters[2].zsl = true;
+S.a11y = S.a11y || {};
+
+/* ---------- derived helpers ---------- */
+const P = id => S.people.find(p=>p.id===id);
+const grossAssets = () => S.assets.reduce((a,b)=>a+b.v,0);
+const totalLiabs = () => S.liabs.reduce((a,b)=>a+b.v,0);
+const netEstate = () => grossAssets() - totalLiabs();
+const stepDone = () => S.estate.steps.filter(s=>s.s==="done").length;
+const progress = () => Math.round((stepDone()+0.5)/S.estate.steps.length*100);
+const openTasks = w => S.tasks.filter(t=>t.st==="open" && (!w || t.who===w));
+const actionDocs = () => S.docs.filter(d=>d.st==="action"||d.st==="missing");
+
+/* per stirpes residue: each named heir takes an equal share; a predeceased
+   heir's share is divided among that heir's own children by representation. */
+function shares(){
+  const out = {}, n = S.residueHeirs.length, base = 1/n;
+  S.residueHeirs.forEach(id=>{
+    const p = P(id);
+    if(p && !p.d){ out[id] = (out[id]||0) + base; return; }
+    const u = S.unions.find(u=>u.a===id||u.b===id);
+    const kids = u ? u.kids : [];
+    if(kids.length) kids.forEach(k=>out[k]=(out[k]||0)+base/kids.length);
+    else out[id] = (out[id]||0) + base;   // lapses back into the branch
+  });
+  return out;
+}
+function shareLabel(f){
+  if(!f) return "";
+  const d = Math.round(1/f);
+  if(Math.abs(1/d - f) < 1e-9) return "1/"+d;
+  const n = Math.round(f*100); return n+"%";
+}
+/* completeness: what the family still owes us */
+function treeGaps(){
+  const g = [];
+  S.people.forEach(p=>{
+    const miss = [];
+    if(!p.b) miss.push("date of birth");
+    if(!p.photo) miss.push("photograph");
+    if(!p.idNo && (!p.b || (today.getFullYear()-new Date(p.b).getFullYear())>=18)) miss.push("ID number");
+    if(miss.length) g.push({p, miss});
+  });
+  return g;
+}
+function treeScore(){
+  let have=0, want=0;
+  S.people.forEach(p=>{
+    const adult = !p.b || (today.getFullYear()-new Date(p.b).getFullYear())>=18;
+    want += 2 + (adult?1:0);
+    have += (p.b?1:0) + (p.photo?1:0) + (adult ? (p.idNo?1:0) : 0);
+  });
+  return Math.round(have/want*100);
+}
+
+/* ============================================================
+   1b. LANGUAGE  —  the sixteen languages of section 6
+   Order follows the Constitution of Zimbabwe, s6(1).
+   Coverage is declared honestly: "reviewed" strings have been
+   read by a speaker; "partial" carries the interface nouns only
+   and falls back to English; "pending" awaits a mother-tongue
+   reviewer. No machine translation is passed off as reviewed.
+   ============================================================ */
+const LANGS = [
+  {c:"ny",     n:"Chewa",         nat:"chiCheŵa",                  s:"partial",  loc:"ny-MW"},
+  {c:"bwg",    n:"Chibarwe",      nat:"chiBarwe",                  s:"pending",  loc:"en-ZA"},
+  {c:"en",     n:"English",       nat:"English",                   s:"reviewed", loc:"en-ZA"},
+  {c:"kck",    n:"Kalanga",       nat:"iKalanga",                  s:"pending",  loc:"en-ZA"},
+  {c:"x-koi",  n:"Koisan",        nat:"Tshwao",                    s:"pending",  loc:"en-ZA"},
+  {c:"nmq",    n:"Nambya",        nat:"chiNambya",                 s:"pending",  loc:"en-ZA"},
+  {c:"ndc",    n:"Ndau",          nat:"chiNdau",                   s:"partial",  loc:"sn-ZW"},
+  {c:"nd",     n:"Ndebele",       nat:"isiNdebele",                s:"reviewed", loc:"nd-ZW"},
+  {c:"ts",     n:"Shangani",      nat:"xiChangana",                s:"partial",  loc:"ts-ZA"},
+  {c:"sn",     n:"Shona",         nat:"chiShona",                  s:"reviewed", loc:"sn-ZW"},
+  {c:"sgn-ZW", n:"Sign language", nat:"Zimbabwean Sign Language",  s:"zsl",      loc:"en-ZA"},
+  {c:"st",     n:"Sotho",         nat:"seSotho",                   s:"partial",  loc:"st-ZA"},
+  {c:"toi",    n:"Tonga",         nat:"chiTonga",                  s:"partial",  loc:"en-ZA"},
+  {c:"tn",     n:"Tswana",        nat:"seTswana",                  s:"partial",  loc:"tn-ZA"},
+  {c:"ve",     n:"Venda",         nat:"tshiVenḓa",                 s:"partial",  loc:"ve-ZA"},
+  {c:"xh",     n:"Xhosa",         nat:"isiXhosa",                  s:"partial",  loc:"xh-ZA"}
+];
+const LANG = c => LANGS.find(l=>l.c===c) || LANGS[2];
+
+/* Keys are the English source strings, gettext-style: anything not
+   translated renders in English rather than as a broken token. */
+const DICT = {
+ sn:{
+  "Dashboard":"Musha","My Estate":"Nhaka Yangu","Family Tree":"Muti weMhuri",
+  "My Will Documents":"Magwaro eWiri Yangu","Accounts & Assets":"Maakaundi nePfuma",
+  "Livestock":"Zvipfuyo","Beneficiaries":"Vagari veNhaka","Tasks & Reminders":"Mabasa neZviyeuchidzo",
+  "Messages":"Mashoko","Legal Support":"Rubatsiro rweMutemo","Resources":"Zvinyorwa",
+  "Profile & Security":"Akaundi neChengetedzo","Home":"Musha","Estate":"Nhaka","Family":"Mhuri",
+  "Tasks":"Mabasa","More":"Zvimwe","Practice Desk":"Hofisi","Matters":"Nyaya",
+  "Document Review":"Kuongorora Magwaro","Client Inbox":"Bhokisi reMashoko",
+  "Family Tree Engagement":"Kubatanidzwa kweMhuri","Reports":"Mishumo","Practice Settings":"Marongero eHofisi",
+  "Desk":"Hofisi","Review":"Ongorora","Inbox":"Mashoko","Session":"Chikamu",
+  "Good morning":"Mangwanani","Good afternoon":"Masikati","Good evening":"Manheru",
+  "Your legacy.":"Nhaka yako.","Your way.":"Nenzira yako.","Sign out":"Buda","Search":"Tsvaga",
+  "Notifications":"Zviziviso","Language":"Mutauro","Add":"Wedzera","Save":"Chengeta","Send":"Tumira",
+  "Close":"Vhara","Open":"Vhura","Details":"Ruzivo","Photo":"Mufananidzo","Relative":"Hama",
+  "Invite":"Kokera","All":"Zvose","Done":"Zvaitwa","Missing":"Harisipo","Pending":"Yakamirira",
+  "On file":"Iri mufaira","Action needed":"Panodiwa chiito","With us":"Iri kwatiri",
+  "A living record":"Rekodhi mhenyu","Administration progress":"Kufambira mberi kwebasa",
+  "Needs you":"Zvakamirira iwe","Quick actions":"Zviito nokukurumidza","Insights":"Ruzivo",
+  "Worth reading":"Zvakakodzera kuverengwa","Need assistance?":"Munoda rubatsiro?",
+  "Chat with your lawyer":"Taura negweta rako","Request a call":"Kumbira kufonerwa",
+  "Request a call back":"Kumbira kufonerwa","Where things stand":"Kwasvika basa",
+  "Gross assets":"Pfuma yose","Liabilities":"Zvikwereti","Net estate":"Nhaka yasara",
+  "Add a relative":"Wedzera hama","Invite family":"Kokera mhuri","Add a story":"Wedzera nyaya",
+  "Record a memory":"Nyora chirangaridzo","Tree":"Muti","People":"Vanhu","Stories":"Nyaya",
+  "Invitations":"Kukoka","Living":"Mupenyu","Deceased":"Akashaya","Married":"Vakaroorana",
+  "Needs detail":"Panoda ruzivo","Tree completeness":"Kuzara kwemuti","Next best action":"Chiito chinotevera",
+  "Share of residue":"Mugove wenhaka","Date of birth":"Zuva rekuberekwa",
+  "Identity number":"Nhamba yechitupa","Telephone":"Nhamba yefoni","Full name":"Zita rizere",
+  "Parents":"Vabereki","Spouse":"Mudzimai kana Murume","Siblings":"Vanun'una nevakoma","Children":"Vana",
+  "Stories & memories":"Nyaya nezvirangaridzo","Recorded by":"Yakanyorwa na","Outstanding":"Zvichiri kudiwa",
+  "Family member":"Mumwe wemhuri","This is you":"Uyu ndiwe","Grandchild":"Muzukuru",
+  "Daughter":"Mwanasikana","Eldest son":"Mwanakomana mukuru","Youngest son":"Mwanakomana muduku",
+  "Surviving spouse":"Mudzimai akasara","Upload a document":"Tumira gwaro",
+  "Upload securely":"Tumira zvakachengeteka","Secure vault":"Nzvimbo yakachengeteka",
+  "Register":"Rejista","The herds":"Matanga","Animals":"Mhuka","Value":"Mutengo","Cattle":"Mombe",
+  "Goats":"Mbudzi","Sheep":"Hwai","Head":"Misoro","Breed":"Rudzi","Brand / mark":"Chiratidzo",
+  "Location":"Kwariri","Last verified":"Kuverengwa kwekupedzisira","Movement history":"Nhoroondo yeshanduko",
+  "Record a movement":"Nyora shanduko","Births":"Kuzvarwa","Loss or death":"Kurasikirwa kana rufu",
+  "Sale":"Kutengesa","Transfer in":"Kupinda","Transfer out":"Kubuda","Count verified":"Kuverengwa kwasimbiswa",
+  "Digital twin":"Mepu yepadijitari","Documents":"Magwaro","Assets":"Pfuma",
+  "For you to do":"Zvaunofanira kuita","With our office":"Kuhofisi yedu","Completed":"Zvakapera",
+  "Mark as complete":"Isa kuti zvaitwa","Your task":"Basa rako","Our task":"Basa redu",
+  "Due":"Rinofanira kupera","Priority":"Kukosha","Owner":"Muridzi","Matter":"Nyaya",
+  "Your practitioner":"Gweta rako","Read":"Verenga","Security":"Chengetedzo","This app":"App ino",
+  "Install on this phone":"Isa pafoni ino","Switch perspective":"Chinja maonero",
+  "Reset demo data":"Dzosera data","Your account":"Akaundi yako","Practice actions":"Zviito zvehofisi",
+  "File notes":"Zvinyorwa zvefaira","Client":"Mutengi","Priorities":"Zvinokosha",
+  "Yours":"Zvako","Ours":"Zvedu","Frequently asked":"Mibvunzo inowanzobvunzwa","Your team":"Timu yako",
+  "Emergency":"Njodzi","Call now":"Fonera izvozvi","Nothing outstanding. Thank you.":"Hapana chasara. Tinotenda."
+ },
+ nd:{
+  "Dashboard":"Ikhaya","My Estate":"Ilifa Lami","Family Tree":"Isihlahla soMuli",
+  "My Will Documents":"Amaphepha eWili Lami","Accounts & Assets":"Ama-akhawunti leMpahla",
+  "Livestock":"Izifuyo","Beneficiaries":"Abadli beLifa","Tasks & Reminders":"Imisebenzi leZikhumbuzo",
+  "Messages":"Imilayezo","Legal Support":"Usizo loMthetho","Resources":"Ulwazi",
+  "Profile & Security":"Iprofayili loKuphepha","Home":"Ikhaya","Estate":"Ilifa","Family":"Umuli",
+  "Tasks":"Imisebenzi","More":"Okunye","Practice Desk":"Ihofisi","Matters":"Izindaba",
+  "Document Review":"Ukuhlola Amaphepha","Client Inbox":"Ibhokisi Lemilayezo",
+  "Family Tree Engagement":"Ukuhlanganisa Umuli","Reports":"Imibiko","Practice Settings":"Izilungiselelo",
+  "Desk":"Ihofisi","Review":"Hlola","Inbox":"Imilayezo","Session":"Isikhathi",
+  "Good morning":"Livukile","Good afternoon":"Litshonile","Good evening":"Salibonani",
+  "Your legacy.":"Ilifa lakho.","Your way.":"Ngendlela yakho.","Sign out":"Phuma","Search":"Dinga",
+  "Notifications":"Izaziso","Language":"Ulimi","Add":"Engeza","Save":"Londoloza","Send":"Thumela",
+  "Close":"Vala","Open":"Vula","Details":"Imininingwane","Photo":"Isithombe","Relative":"Isihlobo",
+  "Invite":"Biza","All":"Konke","Done":"Sekwenziwe","Missing":"Kusweleka","Pending":"Kulindile",
+  "On file":"Kusefayili","Action needed":"Kudinga isenzo","With us":"Kukithi",
+  "A living record":"Umbhalo ophilayo","Administration progress":"Inqubekela phambili",
+  "Needs you":"Kudinga wena","Quick actions":"Izenzo ezisheshayo","Insights":"Ulwazi",
+  "Worth reading":"Okufanele ukufundwe","Need assistance?":"Udinga usizo?",
+  "Chat with your lawyer":"Khuluma lommeli wakho","Request a call":"Cela ucingo",
+  "Request a call back":"Cela ucingo","Where things stand":"Ukuma kwezinto",
+  "Gross assets":"Impahla yonke","Liabilities":"Izikwelede","Net estate":"Ilifa eliseleyo",
+  "Add a relative":"Engeza isihlobo","Invite family":"Biza umuli","Add a story":"Engeza indaba",
+  "Record a memory":"Bhala isikhumbuzo","Tree":"Isihlahla","People":"Abantu","Stories":"Izindaba",
+  "Invitations":"Izimemo","Living":"Uyaphila","Deceased":"Usedlule","Married":"Batshadile",
+  "Needs detail":"Kudinga ulwazi","Tree completeness":"Ukugcwala kwesihlahla","Next best action":"Isenzo esilandelayo",
+  "Share of residue":"Isabelo selifa","Date of birth":"Usuku lokuzalwa",
+  "Identity number":"Inombolo yomazisi","Telephone":"Inombolo yefoni","Full name":"Ibizo eligcweleyo",
+  "Parents":"Abazali","Spouse":"Umlingani","Siblings":"Abafowethu labodadewethu","Children":"Abantwana",
+  "Stories & memories":"Izindaba lezikhumbuzo","Recorded by":"Kubhalwe ngu","Outstanding":"Okusaseleyo",
+  "Family member":"Owomuli","This is you":"Nguwe lo","Grandchild":"Umzukulu",
+  "Daughter":"Indodakazi","Eldest son":"Indodana endala","Youngest son":"Indodana encane",
+  "Surviving spouse":"Umlingani osaphilayo","Upload a document":"Thumela iphepha",
+  "Upload securely":"Thumela ngokuphepha","Secure vault":"Isiphala esiphephile",
+  "Register":"Irejista","The herds":"Imihlambi","Animals":"Izifuyo","Value":"Intengo","Cattle":"Inkomo",
+  "Goats":"Imbuzi","Sheep":"Izimvu","Head":"Inhloko","Breed":"Uhlobo","Brand / mark":"Uphawu",
+  "Location":"Indawo","Last verified":"Ukubalwa kokucina","Movement history":"Umlando wokuhamba",
+  "Record a movement":"Bhala ushintsho","Births":"Ukuzalwa","Loss or death":"Ukulahleka kumbe ukufa",
+  "Sale":"Ukuthengisa","Transfer in":"Ukungena","Transfer out":"Ukuphuma","Count verified":"Ukubalwa kuqinisekisiwe",
+  "Digital twin":"Imephu yedijithali","Documents":"Amaphepha","Assets":"Impahla",
+  "For you to do":"Okumele wenze","With our office":"Kuhofisi yethu","Completed":"Sekuqediwe",
+  "Mark as complete":"Sekuqediwe","Your task":"Umsebenzi wakho","Our task":"Umsebenzi wethu",
+  "Due":"Kufanele kuphele","Priority":"Okuqakathekileyo","Owner":"Umnikazi","Matter":"Indaba",
+  "Your practitioner":"Ummeli wakho","Read":"Funda","Security":"Ukuphepha","This app":"Uhlelo lolu",
+  "Install on this phone":"Faka kule ifoni","Switch perspective":"Tshintsha umbono",
+  "Reset demo data":"Buyisela idatha","Your account":"I-akhawunti yakho","Practice actions":"Izenzo zehofisi",
+  "File notes":"Amanothi efayili","Client":"Iklayenti","Priorities":"Okuqakathekileyo",
+  "Yours":"Okwakho","Ours":"Okwethu","Frequently asked":"Imibuzo ejwayelekileyo","Your team":"Ithimba lakho",
+  "Emergency":"Isiphithiphithi","Call now":"Fona khathesi","Nothing outstanding. Thank you.":"Akulutho okuseleyo. Siyabonga."
+ },
+ /* Ndau shares most core vocabulary with Shona; only the words a Ndau
+    speaker would recognise unchanged are carried over. */
+ ndc:{
+  "Dashboard":"Musha","Home":"Musha","Estate":"Nhaka","My Estate":"Nhaka Yangu","Family":"Mhuri",
+  "Family Tree":"Muti weMhuri","Documents":"Magwaro","My Will Documents":"Magwaro eWiri Yangu",
+  "Livestock":"Zvipfuyo","Cattle":"Mombe","Goats":"Mbudzi","Sheep":"Hwai","Tasks":"Mabasa",
+  "Messages":"Mashoko","Language":"Mutauro","People":"Vanhu","Children":"Vana","Parents":"Vabereki",
+  "Good morning":"Mangwanani","Good afternoon":"Masikati","Good evening":"Manheru",
+  "Living":"Mupenyu","Deceased":"Akashaya","Stories":"Ngano","Assets":"Pfuma","Tree":"Muti",
+  "Save":"Chengeta","Send":"Tumira","Search":"Tsvaga","Add":"Wedzera","More":"Zvimwe"
+ },
+ xh:{
+  "Dashboard":"Ikhaya","Home":"Ikhaya","Estate":"Ilifa","My Estate":"Ilifa Lam","Family":"Usapho",
+  "Family Tree":"Umnombo wosapho","Documents":"Amaxwebhu","Livestock":"Imfuyo","Cattle":"Iinkomo",
+  "Goats":"Iibhokhwe","Sheep":"Iigusha","Beneficiaries":"Abaxhamli","Messages":"Imiyalezo",
+  "Tasks":"Imisebenzi","Legal Support":"Uncedo lomthetho","Resources":"Ulwazi","Language":"Ulwimi",
+  "People":"Abantu","Stories":"Amabali","Children":"Abantwana","Parents":"Abazali","Photo":"Ifoto",
+  "Save":"Gcina","Send":"Thumela","Close":"Vala","Open":"Vula","Add":"Yongeza","Search":"Khangela",
+  "Sign out":"Phuma","Good morning":"Molo","Good afternoon":"Molo","Good evening":"Molweni",
+  "Assets":"Impahla","Tree":"Umthi","More":"Okunye","Living":"Uyaphila","Deceased":"Ushiywe lilizwe",
+  "Date of birth":"Umhla wokuzalwa","Telephone":"Inombolo yomnxeba","Read":"Funda","Reports":"Iingxelo"
+ },
+ ts:{
+  "Dashboard":"Kaya","Home":"Kaya","Estate":"Ndzhaka","My Estate":"Ndzhaka ya mina","Family":"Ndyangu",
+  "Family Tree":"Nsinya wa ndyangu","Documents":"Matsalwa","Livestock":"Swifuwo","Cattle":"Tihomu",
+  "Goats":"Timbuti","Sheep":"Tinyimpfu","Messages":"Mahungu","Language":"Ririmi","People":"Vanhu",
+  "Children":"Vana","Parents":"Vatswari","Save":"Hlayisa","Send":"Rhumela","Good morning":"Avuxeni",
+  "Good afternoon":"Inhlikanhi","Good evening":"Riperile","Tree":"Nsinya","More":"Swin'wana",
+  "Stories":"Switori","Read":"Hlaya","Assets":"Nhundzu","Tasks":"Mintirho"
+ },
+ ve:{
+  "Dashboard":"Hayani","Home":"Hayani","Estate":"Ifa","My Estate":"Ifa langa","Family":"Muṱa",
+  "Family Tree":"Muri wa muṱa","Documents":"Maṅwalo","Livestock":"Zwifuwo","Cattle":"Kholomo",
+  "Goats":"Mbudzi","Sheep":"Nngu","Messages":"Mafhungo","Language":"Luambo","People":"Vhathu",
+  "Children":"Vhana","Parents":"Vhabebi","Stories":"Zwiṱori","Save":"Vhulunga","Send":"Rumela",
+  "Good morning":"Ndi matsheloni","Good afternoon":"Ndi masiari","Good evening":"Ndi madekwana",
+  "Tree":"Muri","More":"Zwiṅwe","Read":"Vhala","Tasks":"Mishumo","Assets":"Thundu"
+ },
+ tn:{
+  "Dashboard":"Legae","Home":"Legae","Estate":"Boswa","My Estate":"Boswa jwa me","Family":"Lelapa",
+  "Family Tree":"Setlhare sa lelapa","Documents":"Ditokomane","Livestock":"Leruo","Cattle":"Dikgomo",
+  "Goats":"Dipodi","Sheep":"Dinku","Messages":"Melaetsa","Language":"Puo","People":"Batho",
+  "Children":"Bana","Parents":"Batsadi","Stories":"Dinaane","Save":"Boloka","Send":"Romela",
+  "Good morning":"Dumela","Good afternoon":"Dumela","Good evening":"Dumela","Tree":"Setlhare",
+  "More":"Tse dingwe","Read":"Bala","Tasks":"Ditiro","Assets":"Dithoto","Reports":"Dipego"
+ },
+ st:{
+  "Dashboard":"Lehae","Home":"Lehae","Estate":"Lefa","My Estate":"Lefa la ka","Family":"Lelapa",
+  "Family Tree":"Sefate sa lelapa","Documents":"Litokomane","Livestock":"Liphoofolo","Cattle":"Likhomo",
+  "Goats":"Lipoli","Sheep":"Linku","Messages":"Melaetsa","Language":"Puo","People":"Batho",
+  "Children":"Bana","Parents":"Batsoali","Stories":"Lipale","Save":"Boloka","Send":"Romela",
+  "Good morning":"Lumela","Good afternoon":"Lumela","Good evening":"Lumela","Tree":"Sefate",
+  "More":"Tse ling","Read":"Bala","Tasks":"Mesebetsi","Assets":"Thepa","Reports":"Litlaleho"
+ },
+ ny:{
+  "Dashboard":"Kunyumba","Home":"Kunyumba","Estate":"Cholowa","My Estate":"Cholowa changa",
+  "Family":"Banja","Family Tree":"Mtengo wa banja","Documents":"Mapepala","Livestock":"Ziweto",
+  "Cattle":"Ng'ombe","Goats":"Mbuzi","Sheep":"Nkhosa","Messages":"Mauthenga","People":"Anthu",
+  "Children":"Ana","Parents":"Makolo","Stories":"Nkhani","Send":"Tumiza","Good morning":"Mwadzuka bwanji",
+  "Good afternoon":"Moni","Good evening":"Moni","Tree":"Mtengo","More":"Zina","Read":"Werenga",
+  "Tasks":"Ntchito"
+ },
+ toi:{
+  "Dashboard":"Ing'anda","Home":"Ing'anda","Family":"Mukwasyi","Family Tree":"Cisamu camukwasyi",
+  "Livestock":"Banyama","Cattle":"Ing'ombe","Goats":"Impongo","Sheep":"Imbelele","People":"Bantu",
+  "Children":"Bana","Parents":"Bazyali","Messages":"Milumbe","Good morning":"Mwabuka buti",
+  "Tree":"Cisamu","Read":"Bala"
+ },
+ /* Kalanga, Nambya, Chibarwe and Tshwao are deliberately empty: the interface
+    falls back to English until a mother-tongue reviewer has been engaged. */
+ kck:{}, nmq:{}, bwg:{}, "x-koi":{}
+};
+
+/* ---------- lookup ---------- */
+function T(s){
+  if(s==null) return s;
+  const d = DICT[S.lang];
+  if(!d) return s;
+  const hit = d[s];
+  if(hit) return hit;
+  /* try again with emphasis markup stripped, then restore it */
+  if(/<em>/.test(s)){
+    const bare = s.replace(/<\/?em>/g,"");
+    if(d[bare]) return d[bare];
+  }
+  return s;
+}
+const CATALOGUE = (()=>{ const k = new Set();
+  Object.values(DICT).forEach(d=>Object.keys(d).forEach(x=>k.add(x))); return [...k]; })();
+const coverage = c => {
+  if(c==="en") return 100;
+  const d = DICT[c]; if(!d) return 0;
+  return Math.round(CATALOGUE.filter(k=>d[k]).length/CATALOGUE.length*100);
+};
+const COVTAG = {reviewed:["Reviewed","ok"], partial:["Partial","warn"],
+                pending:["Awaiting reviewer","alert"], zsl:["Accessibility","bronze"]};
+
+function setLang(c){
+  const l = LANG(c);
+  if(l.s === "zsl"){ zslSheet(); return; }
+  S.lang = c;
+  try{ document.documentElement.lang = c; }catch(e){}
+  const m = S.matters.find(m=>m.ref===S.estate.ref); if(m) m.lang = l.n;
+  save(); closeAll(); render();
+  toast(l.nat === l.n ? l.n : l.n+" · "+l.nat);
+}
+function langSheet(){
+  sheet("Mutauro · Ulimi · Language", "Choose your <em>language</em>", `
+    <p class="body" style="margin:0 0 16px">All sixteen languages recognised by section 6 of the
+      Constitution of Zimbabwe, listed in the order the Constitution lists them.</p>
+    <div class="list">
+      ${LANGS.map(l=>{
+        const on = l.c===S.lang, t = COVTAG[l.s], cov = coverage(l.c);
+        const ab = l.c==="x-koi" ? "TSH" : l.c==="sgn-ZW" ? "ZSL" : l.c.slice(0,3).toUpperCase();
+        return `<button class="item" data-act="setlang" data-arg="${l.c}"
+          style="${on?"box-shadow:inset 2px 0 0 var(--bronze);background:var(--paper-2)":""}">
+          <span class="ic" style="border-color:${on?"var(--bronze)":"var(--line)"};font-family:var(--serif);
+            font-size:10px;letter-spacing:.04em;color:${on?"var(--bronze)":"var(--muted-2)"}">${ab}</span>
+          <span class="tx"><b>${esc(l.nat)}</b><s>${esc(l.n)}${l.s==="zsl"?"":" · "+cov+"% of the interface"}</s></span>
+          <span class="tag ${t[1]}">${t[0]}</span>${on?"":chev}</button>`;
+      }).join("")}
+    </div>
+    <div class="card flat" style="margin-top:15px;border-left:2px solid var(--bronze)">
+      <div class="eyebrow">How we handle translation</div>
+      <p class="small" style="margin:9px 0 0">The <b>interface</b> — navigation, headings, labels and
+        buttons — is translated. The <b>matter itself</b> — your will, the Liquidation &amp; Distribution
+        account, correspondence and file notes — stays in the language it was drawn in, because a
+        translated legal document is not the legal document. Ask us and we will have any of it
+        interpreted for you at no charge.</p>
+    </div>
+    <div class="card flat" style="margin-top:10px">
+      <div class="eyebrow">Help us finish this work</div>
+      <p class="small" style="margin:9px 0 11px">Kalanga, Nambya, Chibarwe and Tshwao are not yet
+        translated, and the partial languages need a mother-tongue reader. We will not put machine
+        translation in front of a family. If you speak one of these languages, or know someone who does,
+        we would be glad of the help.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="btn sm" data-act="translate-vol">Volunteer as a reviewer</button>
+        <button class="btn ghost sm" data-act="translate-export">Export strings</button>
+      </div>
+    </div>
+    <div style="height:8px"></div>`);
+}
+function zslSheet(){
+  S.a11y = S.a11y || {};
+  sheet("Zimbabwean Sign Language", "<em>Sign</em> language", `
+    <p class="body" style="margin:0 0 16px">Sign language is one of the sixteen languages recognised by
+      the Constitution, but it is not a written language — so it is not a setting that changes the words on
+      this screen. It changes how we meet you.</p>
+    <div class="list">
+      ${itemRow({ic:"users",t:"ZSL interpreter at every appointment",
+        s:S.a11y.zsl?"On your file — we book the interpreter":"Ask us to book an interpreter",
+        tag:S.a11y.zsl?"On":"Off", tagk:S.a11y.zsl?"ok":"", act:"zsl-toggle"})}
+      ${itemRow({ic:"eye",t:"Signed video explainers",s:"Each of the ten steps, signed and captioned",act:"nyi"})}
+      ${itemRow({ic:"chat",t:"Written messaging preferred",s:"We will not telephone without arranging first",
+        tag:S.a11y.written?"On":"Off", tagk:S.a11y.written?"ok":"", act:"zsl-written"})}
+      ${itemRow({ic:"book",t:"Plain-language mode",s:"Short sentences, no Latin, no legalese",
+        tag:S.a11y.plain?"On":"Off", tagk:S.a11y.plain?"ok":"", act:"zsl-plain"})}
+    </div>
+    <div class="card flat" style="margin-top:15px">
+      <div class="eyebrow">On your matter file</div>
+      <p class="small" style="margin:9px 0 0">Whatever you set here is recorded on the matter so that every
+        person in our practice who opens your file sees it — you should never have to ask twice.</p>
+    </div>
+    <button class="btn ghost full" style="margin-top:14px" data-act="lang">Choose a written language</button>
+    <div style="height:8px"></div>`);
+}
+
+/* ============================================================
+   2. SHELL  —  router, navigation, drawer, sheet
+   ============================================================ */
+const NAV_CLIENT = [
+  {r:"#/",            t:"Dashboard",        i:"home"},
+  {r:"#/estate",      t:"My Estate",        i:"estate"},
+  {r:"#/family",      t:"Family Tree",      i:"tree"},
+  {r:"#/documents",   t:"My Will Documents",i:"scroll"},
+  {r:"#/assets",      t:"Accounts & Assets",i:"wallet"},
+  {r:"#/livestock",   t:"Livestock",        i:"cow"},
+  {r:"#/beneficiaries",t:"Beneficiaries",   i:"users"},
+  {r:"#/tasks",       t:"Tasks & Reminders",i:"check"},
+  {r:"#/messages",    t:"Messages",         i:"chat"},
+  {r:"#/legal",       t:"Legal Support",    i:"scale"},
+  {r:"#/reads",       t:"Resources",        i:"book"},
+  {r:"#/profile",     t:"Profile & Security",i:"cog"}
+];
+const NAV_ADMIN = [
+  {r:"#/a",           t:"Practice Desk",    i:"grid"},
+  {r:"#/a/matters",   t:"Matters",          i:"pipeline"},
+  {r:"#/a/queue",     t:"Document Review",  i:"doc"},
+  {r:"#/a/inbox",     t:"Client Inbox",     i:"chat"},
+  {r:"#/a/engagement",t:"Family Tree Engagement", i:"tree"},
+  {r:"#/a/reports",   t:"Reports",          i:"chart"},
+  {r:"#/a/settings",  t:"Practice Settings",i:"cog"}
+];
+const TABS_CLIENT = [
+  {r:"#/",         t:"Home",   i:"home"},
+  {r:"#/estate",   t:"Estate", i:"estate"},
+  {r:"#/family",   t:"Family", i:"tree"},
+  {r:"#/tasks",    t:"Tasks",  i:"check"},
+  {r:"__more",     t:"More",   i:"grid"}
+];
+const TABS_ADMIN = [
+  {r:"#/a",         t:"Desk",    i:"grid"},
+  {r:"#/a/matters", t:"Matters", i:"pipeline"},
+  {r:"#/a/queue",   t:"Review",  i:"doc"},
+  {r:"#/a/inbox",   t:"Inbox",   i:"chat"},
+  {r:"__more",      t:"More",    i:"cog"}
+];
+const isAdmin = () => S.mode === "admin";
+
+/* ---------- sheet + drawer plumbing ---------- */
+let sheetOpen = false, drawerOpen = false;
+function sheet(eyebrow, title, html){
+  $("#sh-eyebrow").textContent = T(eyebrow);
+  $("#sh-title").innerHTML = T(title);
+  $("#sh-body").innerHTML = html;
+  $("#sh-body").scrollTop = 0;
+  $("#sheet").classList.add("on"); $("#scrim").classList.add("on");
+  sheetOpen = true; buzz();
+}
+function closeAll(){
+  $("#sheet").classList.remove("on"); $("#drawer").classList.remove("on");
+  $("#scrim").classList.remove("on"); sheetOpen = drawerOpen = false;
+}
+function drawer(){
+  drawerOpen = !drawerOpen;
+  $("#drawer").classList.toggle("on", drawerOpen);
+  $("#scrim").classList.toggle("on", drawerOpen);
+  buzz();
+}
+function paintDrawer(){
+  const u = isAdmin() ? S.admin : S.user;
+  $("#dw-av").textContent = initials(u.name);
+  $("#dw-name").textContent = u.name;
+  $("#dw-role").textContent = u.capacity;
+  const items = isAdmin() ? NAV_ADMIN : NAV_CLIENT;
+  const counts = {"#/tasks":openTasks("client").length, "#/documents":actionDocs().length,
+                  "#/a/queue":S.queue.length, "#/a/inbox":S.matters.reduce((a,m)=>a+m.msgs,0)};
+  $("#dw-nav").innerHTML =
+    `<div class="dg">${isAdmin()?"Practice":"Your estate"}</div>` +
+    items.map(n=>`<a href="${n.r}" class="${S.route===n.r?"on":""}">${ico(n.i,17)}<span>${T(n.t)}</span>${
+      counts[n.r] ? `<span class="cnt">${counts[n.r]}</span>` : ""}</a>`).join("") +
+    `<div class="dg">${T("Session")}</div>
+     <button class="dwl" data-act="lang">${ico("book",17)}<span>${T("Language")}</span>
+       <span class="cnt">${LANG(S.lang).nat}</span></button>
+     <a href="#/" data-act="signout">${ico("out",17)}<span>${T("Sign out")}</span></a>`;
+}
+function paintNav(){
+  const tabs = isAdmin() ? TABS_ADMIN : TABS_CLIENT;
+  const badges = {"#/tasks":openTasks("client").length, "#/a/queue":S.queue.length,
+                  "#/a/inbox":S.matters.reduce((a,m)=>a+m.msgs,0)};
+  $("#nav").innerHTML = tabs.map(t=>{
+    const on = t.r===S.route || (t.r==="#/a"&&S.route==="#/a");
+    return `<button data-nav="${t.r}" class="${on?"on":""}">${ico(t.i,19)}<span>${T(t.t)}</span>${
+      badges[t.r] ? `<i class="bdg">${badges[t.r]}</i>` : ""}</button>`;
+  }).join("");
+}
+function paintCtx(){
+  const lp = `<button class="pill" data-act="lang" style="color:var(--bronze);border-color:var(--bronze-3)">
+       ${esc(LANG(S.lang).nat)}</button>${S.a11y.zsl?`<button class="pill" data-act="lang"
+       style="color:var(--bronze)">ZSL</button>`:""}`;
+  const c = isAdmin()
+    ? `<span class="pill">${S.matters.filter(m=>m.st!=="Closed").length} live matters</span>
+       ${lp}<span class="live"><i class="pulse"></i>Synced</span>`
+    : `<span class="pill">${T("Matter")} ${S.estate.ref}</span>
+       ${lp}<span class="live"><i class="pulse"></i>${T("Secure")}</span>`;
+  $("#ctxbar").innerHTML = c;
+  $("#wm-sub").textContent = isAdmin() ? "Practice Console" : "Estate Managers";
+  document.body.classList.toggle("admin", isAdmin());
+  $("#alertdot").style.display = S.seenAlerts ? "none" : "block";
+}
+
+/* ---------- router ---------- */
+const ROUTES = {};
+function go(r){ if(location.hash===r) render(); else location.hash = r; }
+function render(){
+  const hash = location.hash || "#/";
+  S.route = hash;
+  const key = hash.startsWith("#/a/matter/") ? "#/a/matter/" : hash;
+  const fn = ROUTES[key] || ROUTES["#/"];
+  const v = $("#view");
+  v.innerHTML = fn(hash.split("/").pop());
+  v.scrollTop = 0; window.scrollTo(0,0);
+  paintNav(); paintDrawer(); paintCtx();
+  if(typeof v._after === "function"){} // noop
+  (AFTER[key]||[]).forEach(f=>{ try{ f(hash.split("/").pop()); }catch(e){ console.warn(e); } });
+  save();
+}
+const AFTER = {};
+window.addEventListener("hashchange", ()=>{ closeAll(); render(); });
+
+/* ============================================================
+   3. SHARED VIEW PIECES
+   ============================================================ */
+function ring(p, size=68, sw=3){
+  const r = (size-sw)/2, c = 2*Math.PI*r;
+  return `<div class="ringwrap" style="width:${size}px;height:${size}px">
+    <svg class="ring" width="${size}" height="${size}">
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="var(--paper-3)" stroke-width="${sw}"/>
+      <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke="var(--bronze)" stroke-width="${sw}"
+        stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}"/>
+    </svg><div class="lbl">${p}<s>complete</s></div></div>`;
+}
+function spark(data, w=120, h=40, key="v"){
+  const max = Math.max(...data.map(d=>d[key])), min = 0;
+  const pts = data.map((d,i)=>[i/(data.length-1)*w, h-((d[key]-min)/(max-min||1))*(h-4)-2]);
+  const path = pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none">
+    <path d="${path} L${w} ${h} L0 ${h}Z" fill="rgba(140,111,71,.09)"/>
+    <path d="${path}" fill="none" stroke="var(--bronze)" stroke-width="1.4"/>
+    ${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.8" fill="var(--bronze)"/>`).join("")}
+  </svg>`;
+}
+function bars(rows, w=300, h=104){
+  const max = Math.max(...rows.map(r=>r.v));
+  const bw = w/rows.length;
+  return `<svg viewBox="0 0 ${w} ${h+18}" width="100%">
+    ${rows.map((r,i)=>{
+      const bh = (r.v/max)*h;
+      return `<rect x="${(i*bw+bw*.22).toFixed(1)}" y="${(h-bh).toFixed(1)}" width="${(bw*.56).toFixed(1)}"
+        height="${bh.toFixed(1)}" fill="${r.c||"var(--ink)"}" opacity=".85"/>
+        <text x="${(i*bw+bw/2).toFixed(1)}" y="${h+13}" text-anchor="middle" font-size="7.5"
+        fill="#9b928a" letter-spacing=".1em">${esc(r.m.toUpperCase())}</text>`;
+    }).join("")}
+  </svg>`;
+}
+function donut(rows, size=112){
+  const total = rows.reduce((a,b)=>a+b.v,0), r = size/2-9, c = 2*Math.PI*r;
+  let off = 0;
+  const seg = rows.map(row=>{
+    const frac = row.v/total, dash = c*frac;
+    const s = `<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${row.c}"
+      stroke-width="14" stroke-dasharray="${dash} ${c-dash}" stroke-dashoffset="${-off}"/>`;
+    off += dash; return s;
+  }).join("");
+  return `<svg class="ring" width="${size}" height="${size}">${seg}</svg>`;
+}
+const eagle = `<svg class="veil" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" fill="none"
+  stroke="rgba(184,151,95,.30)" stroke-width=".8">
+  ${[...Array(16)].map((_,i)=>`<path d="M0 ${8+i*12.5}h340"/>`).join("")}
+  <image href="crest-bronze.png" xlink:href="crest-bronze.png" x="172" y="62" width="158" height="82"
+    opacity=".52" preserveAspectRatio="xMidYMid meet"/>
+</svg>`;
+const weave = `<svg class="weave" viewBox="0 0 400 400" preserveAspectRatio="none">
+  <defs><pattern id="wv" width="26" height="26" patternUnits="userSpaceOnUse">
+    <path d="M0 26L26 0" stroke="rgba(20,17,15,.05)" stroke-width="1"/>
+    <path d="M0 0L26 26" stroke="rgba(20,17,15,.035)" stroke-width="1"/>
+  </pattern></defs><rect width="400" height="400" fill="url(#wv)"/></svg>`;
+
+function pageHead(eyebrow, title, body){
+  return `<div class="sec"><div class="eyebrow">${T(eyebrow)}</div>
+    <h1 class="display" style="margin:9px 0 10px">${T(title)}</h1>
+    ${body?`<p class="body" style="max-width:38ch">${T(body)}</p>`:""}</div>`;
+}
+function itemRow(o){
+  o = Object.assign({}, o, {t:T(o.t), s:T(o.s), tag:T(o.tag)});
+  return `<button class="item" ${o.act?`data-act="${o.act}"`:""} ${o.arg?`data-arg="${o.arg}"`:""}>
+    ${o.ic?`<span class="ic">${ico(o.ic,17)}</span>`:o.av?`<span class="av ${o.avc||""}">${o.av}</span>`:""}
+    <span class="tx"><b>${o.t}</b><s>${o.s||""}</s></span>
+    ${o.r?`<span class="rt"><span class="v">${o.r}</span>${o.ru?`<span class="u">${o.ru}</span>`:""}</span>`:""}
+    ${o.tag?`<span class="tag ${o.tagk||""}">${o.tag}</span>`:""}
+    ${o.act?chev:""}</button>`;
+}
+
+/* ============================================================
+   4. CLIENT — DASHBOARD
+   ============================================================ */
+ROUTES["#/"] = () => {
+  if(isAdmin()) return ROUTES["#/a"]();
+  const step = S.estate.steps.find(s=>s.s==="now") || S.estate.steps[0];
+  const t = openTasks("client"), ad = actionDocs(), sc = treeScore();
+  const hour = today.getHours();
+  const greet = T(hour<12 ? "Good morning" : hour<17 ? "Good afternoon" : "Good evening");
+  return `
+  <section class="hero">${eagle}<div class="inner">
+    <div class="eyebrow">${greet}, ${esc(S.user.name.split(" ")[0])}</div>
+    <h1 class="display">${T("Your legacy.")}<br><em>${T("Your way.")}</em></h1>
+    <p class="body">We are administering the estate of the late ${esc(S.estate.deceased)} with the care your
+      family's name deserves.</p>
+    <div class="row" style="gap:9px;margin-top:20px">
+      <a class="btn onink" href="#/estate">${T("Where things stand")}</a>
+      <a class="btn onink ghost sm" href="#/family">${T("Family Tree")}</a>
+    </div>
+  </div></section>
+
+  <section class="sec">
+    <div class="card" style="display:flex;gap:16px;align-items:center">
+      ${ring(progress(),72)}
+      <div style="min-width:0;flex:1">
+        <div class="eyebrow">${T("Administration progress")}</div>
+        <div class="h-card" style="margin:7px 0 5px">${esc(step.t)}</div>
+        <div class="small">Step ${stepDone()+1} of ${S.estate.steps.length} · opened ${fmtDate(S.estate.steps[0].on)}</div>
+        <div class="bar" style="margin-top:11px"><i style="width:${progress()}%"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="grid3 stagger">
+      <div class="stat"><div class="k">${T("Gross assets")}</div><div class="v">${kmoney(grossAssets())}</div>
+        <div class="d">${S.assets.length} items</div></div>
+      <div class="stat"><div class="k">${T("Liabilities")}</div><div class="v">${kmoney(totalLiabs())}</div>
+        <div class="d">${S.liabs.filter(l=>l.st==="Paid").length} settled</div></div>
+      <div class="stat"><div class="k">${T("Net estate")}</div><div class="v">${kmoney(netEstate())}</div>
+        <div class="d">est. residue</div></div>
+    </div>
+  </section>
+
+  ${(t.length||ad.length) ? `
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">${T("Needs you")}</div>
+      <h2 class="h-sec">${t.length+ad.length} item${t.length+ad.length>1?"s":""} awaiting your hand</h2></div>
+      <a class="link" href="#/tasks">All</a></div>
+    <div class="list">
+      ${t.slice(0,2).map(x=>{const d=due(x.due);return itemRow({ic:x.pri==="high"?"bell":"clock",t:x.n,
+        s:x.d,tag:d.t,tagk:d.k,act:"task",arg:x.id});}).join("")}
+      ${ad.slice(0,2).map(d=>itemRow({ic:"doc",t:d.n,s:d.d,tag:d.st==="missing"?"Missing":"Sign",
+        tagk:"alert",act:"doc",arg:d.id})).join("")}
+    </div>
+  </section>`:""}
+
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">${T("A living record")}</div>
+      <h2 class="h-sec">${T("Family Tree")}</h2></div><a class="link" href="#/family">${T("Open")}</a></div>
+    <a class="card press" href="#/family" style="display:block">
+      <div class="row" style="align-items:flex-start">
+        <div style="flex:1">
+          <div class="h-card">${S.people.length} people recorded</div>
+          <p class="small" style="margin:7px 0 0">${S.stories.length} family stories ·
+            ${S.invites.filter(i=>i.s==="pending").length} invitations pending</p>
+        </div>${ring(sc,58,3)}
+      </div>
+      <div class="rule" style="margin:14px 0 12px"></div>
+      <div class="between">
+        <div class="tiny" style="color:var(--bronze)">
+          ${sc<100?`${treeGaps().length} relative${treeGaps().length>1?"s":""} still need details`:"Your tree is complete — thank you"}</div>
+        <div class="tag bronze">${ico("plus",11)} ${T("Add a relative")}</div>
+      </div>
+    </a>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:12px">${T("Quick actions")}</div>
+    <div class="grid2 stagger">
+      ${[["upload",T("Upload a document"),"ID, certificate or deed","doc-upload"],
+         ["edit","Review my will","Last reviewed "+fmtDate(S.estate.willReviewed),"will"],
+         ["users",T("Beneficiaries"),"Shares and per stirpes","#/beneficiaries"],
+         ["cow",T("Livestock")+" — "+T("Register"),herdTotal()+" "+T("Animals"),"#/livestock"]].map(q=>
+      `<${q[3].startsWith("#")?`a href="${q[3]}"`:`button data-act="${q[3]}"`} class="card press" style="text-align:left">
+        <span class="ic" style="display:grid;place-items:center;width:32px;height:32px;border:1px solid var(--line);color:var(--bronze)">${ico(q[0],16)}</span>
+        <div class="h-card" style="margin:11px 0 4px;font-size:15px">${q[1]}</div>
+        <div class="tiny">${q[2]}</div>
+      </${q[3].startsWith("#")?"a":"button"}>`).join("")}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="card ink">
+      <div class="eyebrow">${T("Legal Support")}</div>
+      <h3 class="h-sec" style="color:var(--paper);margin:9px 0 8px">${T("Need assistance?")}</h3>
+      <p class="body">Your matter is handled personally by ${esc(S.estate.attorney)}.</p>
+      <div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap">
+        <a class="btn onink sm" href="#/messages">${T("Chat with your lawyer")}</a>
+        <button class="btn onink ghost sm" data-act="callback">${T("Request a call")}</button>
+      </div>
+      <div class="tiny" style="margin-top:13px">Available Mon–Fri, 09:00–17:00 · ${esc(S.firm.tel)}</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">${T("Insights")}</div>
+      <h2 class="h-sec">${T("Worth reading")}</h2></div><a class="link" href="#/reads">${T("All")}</a></div>
+    <div class="scroller">
+      ${S.reads.slice(0,3).map(r=>`<button class="card press" style="width:220px;text-align:left" data-act="read" data-arg="${esc(r.t)}">
+        <div class="eyebrow dim">${esc(r.k)} · ${r.min} min</div>
+        <div class="h-card" style="margin:9px 0 7px">${esc(r.t)}</div>
+        <div class="tiny" style="line-height:1.5">${esc(r.x.slice(0,86))}…</div></button>`).join("")}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="quote">“They shall mount up with wings as eagles; they shall run, and not be weary.”
+      <span style="display:block;font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--muted-2);margin-top:10px">Isaiah 40:31 · our founding text</span></div>
+  </section>
+
+  <footer class="sec" style="padding-bottom:30px">
+    <div class="rule" style="margin-bottom:20px"></div>
+    <img src="logo-light.png" alt="Chingono &amp; Associates"
+      style="width:212px;max-width:68%;height:auto;display:block;margin:0 auto 18px;opacity:.92">
+    <div class="tiny" style="text-align:center">© 2026 ${esc(S.firm.name)} · ${esc(S.firm.offices)}<br>
+      All rights reserved · Estate practitioners admitted in RSA &amp; ZW</div>
+  </footer>`;
+};
+
+/* ============================================================
+   5. CLIENT — ESTATE PROGRESS
+   ============================================================ */
+ROUTES["#/estate"] = () => {
+  const st = S.estate;
+  return `
+  ${pageHead("Administration","Where your <em>estate</em> stands",
+    "A plain-language view of each step. Completed steps are marked; the highlighted step is what we are working on now.")}
+  <section class="sec tight">
+    <div class="card">
+      <div class="between"><div><div class="eyebrow">Estate late</div>
+        <div class="h-sec" style="margin-top:5px">${esc(st.deceased)}</div></div>${ring(progress(),64)}</div>
+      <div class="rule" style="margin:15px 0 4px"></div>
+      <div class="kv"><b>Reference</b><span>${esc(st.ref)}</span></div>
+      <div class="kv"><b>Date of death</b><span>${fmtDate(st.died)}</span></div>
+      <div class="kv"><b>Master</b><span style="font-size:12.5px">${esc(st.master)}</span></div>
+      <div class="kv"><b>Estate account</b><span style="font-size:12px">${esc(st.account)}</span></div>
+      <div class="kv"><b>Matrimonial</b><span style="font-size:12px;max-width:20ch">${esc(st.marital)}</span></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:16px">The ten steps</div>
+    <div class="tl">
+      ${st.steps.map((s,i)=>`<div class="step ${s.s}">
+        <span class="kn">${s.s==="done"?ico("check",11,2):""}</span>
+        <h4>${i+1}. ${esc(s.t)}</h4>
+        <p class="small" style="margin:0">${esc(s.d)}</p>
+        <div class="tiny" style="margin-top:6px">${s.s==="done"?"Completed "+fmtDate(s.on):
+          s.s==="now"?`<span style="color:var(--bronze)">In progress · started ${fmtDate("2026-05-12")}</span>`:"Not yet started"}</div>
+      </div>`).join("")}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">Provisional</div>
+      <h2 class="h-sec">Liquidation summary</h2></div></div>
+    <div class="card">
+      <div class="kv"><b>Gross assets</b><span>${money(grossAssets())}</span></div>
+      <div class="kv"><b>Less liabilities</b><span>− ${money(totalLiabs())}</span></div>
+      <div class="kv" style="border-top:1px solid var(--line);padding-top:12px">
+        <b style="color:var(--ink)">Net for distribution</b><span style="font-size:17px">${money(netEstate())}</span></div>
+      <div class="kv"><b>Surviving spouse ½ share</b><span>${money(netEstate()/2)}</span></div>
+      <div class="kv"><b>Residue to the five children</b><span>${money(netEstate()/2)}</span></div>
+      <div class="tiny" style="margin-top:12px">Figures are provisional pending the final Liquidation &amp;
+        Distribution account and the Master's approval.</div>
+    </div>
+    <a class="btn ghost full" href="#/beneficiaries" style="margin-top:11px">See each heir's share</a>
+  </section>
+  <div style="height:26px"></div>`;
+};
+
+/* ============================================================
+   6. THE FAMILY TREE  —  the heart of the relationship
+   ============================================================ */
+const NW = 126, NH = 54, SG = 16, SIB = 24, ROW = 116;
+const childUnion = id => S.unions.find(u=>u.kids.includes(id));
+const ownUnions  = id => S.unions.filter(u=>u.a===id||u.b===id);
+const spouseOf   = id => { const u = ownUnions(id)[0]; return u ? (u.a===id?u.b:u.a) : null; };
+const kidsOf     = id => ownUnions(id).flatMap(u=>u.kids);
+const parentsOf  = id => { const u = childUnion(id); return u ? [u.a,u.b].filter(Boolean) : []; };
+const lifespan   = p => (p.b?new Date(p.b).getFullYear():"?") + (p.d?" – "+new Date(p.d).getFullYear():"");
+const gapsFor    = p => { const g = treeGaps().find(x=>x.p.id===p.id); return g?g.miss:[]; };
+
+/* --- build blocks: a block is one person or a married/partnered pair --- */
+function buildBlock(pid, seen){
+  if(seen.has(pid)) return null;
+  seen.add(pid);
+  const u = ownUnions(pid)[0];
+  const sp = u ? (u.a===pid?u.b:u.a) : null;
+  if(sp) seen.add(sp);
+  const kids = u ? u.kids : [];
+  const b = { ids: sp?[u.a,u.b]:[pid], union:u||null, kids:[] };
+  kids.forEach(k=>{ const kb = buildBlock(k, seen); if(kb) b.kids.push(kb); });
+  b.own = b.ids.length>1 ? NW*2+SG : NW;
+  return b;
+}
+function measure(b){
+  if(!b.kids.length){ b.span = b.own; return b.own; }
+  const cs = b.kids.reduce((a,k)=>a+measure(k),0) + SIB*(b.kids.length-1);
+  b.childSpan = cs; b.span = Math.max(b.own, cs);
+  return b.span;
+}
+function place(b, left, depth){
+  b.depth = depth; b.left = left;
+  if(b.kids.length){
+    let x = left + (b.span - b.childSpan)/2;
+    b.kids.forEach(k=>{ place(k, x, depth+1); x += k.span + SIB; });
+    const f = b.kids[0], l = b.kids[b.kids.length-1];
+    let c = (f.cx + l.cx)/2;
+    c = Math.max(left + b.own/2, Math.min(left + b.span - b.own/2, c));
+    b.cx = c;
+  } else b.cx = left + b.span/2;
+  b.cy = depth*ROW;
+  b.pos = b.ids.length>1
+    ? [{id:b.ids[0], x:b.cx-(NW+SG)/2-NW/2, y:b.cy},{id:b.ids[1], x:b.cx+(SG)/2, y:b.cy}]
+    : [{id:b.ids[0], x:b.cx-NW/2, y:b.cy}];
+}
+function flatten(b, out=[]){ out.push(b); b.kids.forEach(k=>flatten(k,out)); return out; }
+
+function buildTree(){
+  const seen = new Set();
+  const roots = S.people.filter(p=>!childUnion(p.id) && !seen.has(p.id))
+                        .filter(p=>{ const u=ownUnions(p.id)[0]; return !u || u.a===p.id || !childUnion(u.a); });
+  const blocks = [];
+  let x = 0;
+  roots.forEach(r=>{
+    if(seen.has(r.id)) return;
+    const b = buildBlock(r.id, seen);
+    if(!b) return;
+    measure(b); place(b, x, 0); x += b.span + SIB*2;
+    blocks.push(b);
+  });
+  /* anyone orphaned by the walk gets a row of their own */
+  const stray = S.people.filter(p=>!seen.has(p.id));
+  stray.forEach((p,i)=>{ const b={ids:[p.id],union:null,kids:[],own:NW,span:NW};
+    place(b, x + i*(NW+SIB), 0); blocks.push(b); });
+  return blocks;
+}
+
+function nodeSVG(pid, x, y, sh){
+  const p = P(pid); if(!p) return "";
+  const dec = !!p.d, gaps = gapsFor(p).length, s = sh[pid];
+  const cls = ["node", dec?"dec":"", p.me?"me":"", gaps?"gap":""].filter(Boolean).join(" ");
+  const av = p.photo
+    ? `<clipPath id="cp_${pid}"><circle cx="19" cy="${NH/2}" r="13"/></clipPath>
+       <image href="${p.photo}" x="6" y="${NH/2-13}" width="26" height="26" clip-path="url(#cp_${pid})"
+        preserveAspectRatio="xMidYMid slice"/>
+       <circle cx="19" cy="${NH/2}" r="13" fill="none" stroke="rgba(20,17,15,.18)"/>`
+    : `<circle cx="19" cy="${NH/2}" r="13" fill="${dec?"#e8e2d8":"#efeae2"}" stroke="rgba(20,17,15,.14)"/>
+       <text class="init" x="19" y="${NH/2+4}" text-anchor="middle">${esc(initials(p.n))}</text>`;
+  let nm = p.n;
+  if(nm.length > 16){
+    const w = p.n.split(/\s+/);
+    nm = w.length>1 ? w[0]+" "+w[w.length-1][0]+"." : nm;
+    if(nm.length > 16) nm = nm.slice(0,15)+"…";
+  }
+  return `<g class="${cls}" data-node="${pid}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
+    <rect class="plate" x="0" y="0" width="${NW}" height="${NH}" rx="1"/>
+    ${av}
+    <text class="nm" x="38" y="${s?20:24}">${esc(nm)}</text>
+    <text class="dt" x="38" y="${s?32:36}">${esc(lifespan(p))}${dec?" †":""}</text>
+    ${s?`<text class="sh" x="38" y="44">${shareLabel(s)} OF RESIDUE</text>`:""}
+    ${gaps?`<circle cx="${NW-8}" cy="8" r="3" fill="var(--warn)"/>`:""}
+    ${p.me?`<rect x="0" y="0" width="3" height="${NH}" fill="var(--bronze)"/>`:""}
+  </g>`;
+}
+
+function treeSVG(){
+  const blocks = buildTree(), all = blocks.flatMap(b=>flatten(b));
+  const sh = shares();
+  const maxX = Math.max(...all.map(b=>b.left+b.span)) + 30;
+  const maxY = Math.max(...all.map(b=>b.cy)) + NH + 40;
+  let edges = "", nodes = "";
+  all.forEach(b=>{
+    /* partner link */
+    if(b.pos.length>1){
+      const y = b.cy + NH/2, x1 = b.pos[0].x+NW, x2 = b.pos[1].x;
+      const married = b.union && b.union.m;
+      edges += `<path class="edge ${married?"marr":""}" d="M${x1} ${y}H${x2}"/>`;
+      if(married) edges += `<path class="edge marr" d="M${x1} ${y-3}H${x2}"/>
+        <text x="${(x1+x2)/2}" y="${y-6}" text-anchor="middle" font-size="8" fill="var(--bronze)">⚭</text>`;
+    }
+    /* descent */
+    if(b.kids.length){
+      const top = b.cy + NH, bus = b.cy + NH + (ROW-NH)/2;
+      edges += `<path class="edge" d="M${b.cx} ${top}V${bus}"/>`;
+      const xs = b.kids.map(k=>k.pos[0].x + (k.pos.length>1?NW:NW/2) * (k.pos.length>1?1:1));
+      const cxs = b.kids.map(k=>k.pos[0].x + NW/2);
+      edges += `<path class="edge" d="M${Math.min(...cxs,b.cx)} ${bus}H${Math.max(...cxs,b.cx)}"/>`;
+      b.kids.forEach(k=>{
+        const stirp = k.pos.some(pp=>{ const par = parentsOf(pp.id); return par.some(id=>{const q=P(id);return q&&q.d&&S.residueHeirs.includes(id);}); });
+        edges += `<path class="edge ${stirp?"stirp":""}" d="M${k.pos[0].x+NW/2} ${bus}V${k.cy}"/>`;
+      });
+    }
+    b.pos.forEach(pp=>{ nodes += nodeSVG(pp.id, pp.x, pp.y, sh); });
+  });
+  return {svg:`<svg id="treesvg" width="${maxX}" height="${maxY}" viewBox="0 0 ${maxX} ${maxY}">
+    <g transform="translate(15,24)">${edges}${nodes}</g></svg>`, w:maxX, h:maxY};
+}
+
+/* --- pan & zoom --- */
+const TV = {k:1, x:0, y:0, min:.35, max:2.2};
+function applyTV(){ const s=$("#treesvg"); if(s) s.style.transform=`translate(${TV.x}px,${TV.y}px) scale(${TV.k})`; }
+function fitTree(){
+  const w = $("#treewrap"); if(!w) return;
+  const svg = $("#treesvg"); if(!svg) return;
+  const tw = +svg.getAttribute("width"), th = +svg.getAttribute("height");
+  TV.k = Math.min(1, Math.max(TV.min, (w.clientWidth-16)/tw));
+  TV.x = (w.clientWidth - tw*TV.k)/2;
+  TV.y = Math.max(10,(w.clientHeight - th*TV.k)/2);
+  applyTV();
+}
+function zoomBy(f, cx, cy){
+  const w = $("#treewrap"); if(!w) return;
+  const r = w.getBoundingClientRect();
+  cx = cx==null ? r.width/2 : cx; cy = cy==null ? r.height/2 : cy;
+  const k2 = Math.max(TV.min, Math.min(TV.max, TV.k*f));
+  TV.x = cx - (cx - TV.x)*(k2/TV.k); TV.y = cy - (cy - TV.y)*(k2/TV.k); TV.k = k2; applyTV();
+}
+function wireTree(){
+  const w = $("#treewrap"); if(!w) return;
+  fitTree();
+  let pts = new Map(), last = null, base = null, moved = 0;
+  w.addEventListener("pointerdown", e=>{
+    w.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===1){ last={x:e.clientX,y:e.clientY}; moved=0; w.classList.add("grabbing"); }
+    if(pts.size===2){ const [a,b]=[...pts.values()]; base={d:Math.hypot(a.x-b.x,a.y-b.y),k:TV.k}; }
+  });
+  w.addEventListener("pointermove", e=>{
+    if(!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===1 && last){
+      const dx=e.clientX-last.x, dy=e.clientY-last.y;
+      TV.x+=dx; TV.y+=dy; moved+=Math.abs(dx)+Math.abs(dy); last={x:e.clientX,y:e.clientY}; applyTV();
+    } else if(pts.size===2 && base){
+      const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y);
+      const r=w.getBoundingClientRect();
+      const k2=Math.max(TV.min,Math.min(TV.max,base.k*(d/base.d)));
+      const mx=(a.x+b.x)/2-r.left, my=(a.y+b.y)/2-r.top;
+      TV.x = mx-(mx-TV.x)*(k2/TV.k); TV.y = my-(my-TV.y)*(k2/TV.k); TV.k=k2; applyTV(); moved=99;
+    }
+  });
+  const up = e=>{ pts.delete(e.pointerId); if(!pts.size){ w.classList.remove("grabbing"); last=base=null; } };
+  w.addEventListener("pointerup", up); w.addEventListener("pointercancel", up);
+  w.addEventListener("click", e=>{
+    if(moved>8) return;
+    const g = e.target.closest("[data-node]");
+    if(g) openPerson(g.getAttribute("data-node"));
+  });
+  w.addEventListener("wheel", e=>{ e.preventDefault();
+    const r=w.getBoundingClientRect(); zoomBy(e.deltaY<0?1.12:.89, e.clientX-r.left, e.clientY-r.top); },{passive:false});
+}
+
+/* --- family page --- */
+S.ftab = S.ftab || "tree";
+ROUTES["#/family"] = () => {
+  const sc = treeScore(), gaps = treeGaps(), t = S.ftab;
+  const built = treeSVG();
+  const body = t==="tree" ? `
+    <div id="treewrap">${weave}${built.svg}
+      <div class="treelegend">
+        <div><i class="sw" style="background:#efeae2;border:1px solid rgba(20,17,15,.2)"></i>${T("Living")}</div>
+        <div><i class="sw" style="background:#e8e2d8;border:1px dashed rgba(20,17,15,.4)"></i>${T("Deceased")}</div>
+        <div><i class="sw" style="background:var(--bronze)"></i>${T("Married")}</div>
+        <div><i class="sw" style="background:var(--warn)"></i>${T("Needs detail")}</div>
+      </div>
+      <div class="treectl">
+        <button data-act="tz+" aria-label="Zoom in">${ico("plus",15)}</button>
+        <button data-act="tz-" aria-label="Zoom out">${ico("minus",15)}</button>
+        <button data-act="tfit" aria-label="Fit">${ico("grid",14)}</button>
+      </div>
+    </div>
+    <div class="sec tight">
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="btn sm" data-act="add-rel" data-arg="p3">${ico("plus",13)} ${T("Add a relative")}</button>
+        <button class="btn ghost sm" data-act="invite">${ico("share",13)} ${T("Invite family")}</button>
+        <button class="btn ghost sm" data-act="story-new" data-arg="p1">${ico("heart",13)} ${T("Add a story")}</button>
+      </div>
+      <p class="tiny" style="margin-top:12px">Drag to move, pinch to zoom, tap anyone to open their page.
+        Where a child died before their parent, the share passes to that child's own children
+        <span style="color:var(--warn)">(shown dashed)</span>.</p>
+    </div>`
+  : t==="people" ? `
+    <div class="sec tight"><div class="list">
+      ${S.people.map(p=>{const s=shares()[p.id];const g=gapsFor(p).length;
+        return itemRow({av:p.photo?`<img src="${p.photo}" alt="">`:initials(p.n), avc:p.d?"dec":"",
+          t:p.n+(p.me?" (you)":""), s:(p.role||"")+" · "+lifespan(p),
+          tag:s?shareLabel(s):(g?g+" gap"+(g>1?"s":""):""), tagk:s?"bronze":(g?"warn":""),
+          act:"person", arg:p.id});}).join("")}
+    </div></div>`
+  : t==="stories" ? `
+    <div class="sec tight">
+      <button class="btn full" data-act="story-new" data-arg="p1">${ico("plus",14)} ${T("Record a memory")}</button>
+      <div class="list" style="margin-top:12px">
+        ${S.stories.slice().reverse().map(s=>`<button class="item" data-act="story" data-arg="${s.id}">
+          <span class="av sm">${esc(initials(P(s.p)?P(s.p).n:"?"))}</span>
+          <span class="tx"><b>${esc(s.t)}</b><s>${esc(P(s.p)?P(s.p).n:"")} · ${esc(s.by)} · ${fmtShort(s.on)}</s></span>${chev}</button>`).join("")}
+      </div>
+      <p class="tiny" style="margin-top:14px">Stories are visible to every family member you have invited.
+        They are not part of the legal record and cannot affect the distribution.</p>
+    </div>`
+  : `
+    <div class="sec tight">
+      <button class="btn full" data-act="invite">${ico("share",14)} ${T("Invite family")}</button>
+      <div class="list" style="margin-top:12px">
+        ${S.invites.slice().reverse().map(i=>itemRow({ic:i.to.includes("@")?"mail":"phone", t:i.to,
+          s:"For "+(P(i.p)?P(i.p).n:"—")+" · sent "+fmtShort(i.on),
+          tag:i.s==="accepted"?"Joined":"Pending", tagk:i.s==="accepted"?"ok":"warn"})).join("")}
+      </div>
+      <div class="card flat" style="margin-top:14px">
+        <div class="eyebrow">Why this matters</div>
+        <p class="small" style="margin:9px 0 0">Every relative who joins helps us verify identities faster,
+          which shortens the administration. It also means the next generation already knows us
+          before they need us.</p>
+      </div>
+    </div>`;
+
+  return `
+  ${pageHead("A living record","<em>Your</em> family tree",
+    "The family structure recorded for the estate, with each heir's share of the residue.")}
+  <section class="sec tight">
+    <div class="card" style="display:flex;gap:15px;align-items:center">
+      ${ring(sc,66)}
+      <div style="flex:1;min-width:0">
+        <div class="eyebrow">${T("Tree completeness")}</div>
+        <div class="h-card" style="margin:6px 0 4px">${sc===100?"Complete — thank you":
+          gaps.length+" relative"+(gaps.length>1?"s":"")+" need details"}</div>
+        <div class="small">${S.people.length} people · ${S.stories.length} stories ·
+          ${S.invites.filter(i=>i.s==="accepted").length} joined</div>
+      </div>
+    </div>
+    ${gaps.length?`<button class="card press" data-act="person" data-arg="${gaps[0].p.id}"
+      style="width:100%;text-align:left;margin-top:9px;border-left:2px solid var(--bronze)">
+      <div class="between"><div><div class="eyebrow">${T("Next best action")}</div>
+        <div class="h-card" style="margin:6px 0 3px">${esc(gaps[0].p.n)}</div>
+        <div class="tiny">Missing ${gaps[0].miss.join(", ")}</div></div>${chev}</div></button>`:""}
+  </section>
+  <section class="sec tight">
+    <div class="seg">
+      ${[["tree","Tree"],["people","People"],["stories","Stories"],["invites","Invitations"]].map(x=>
+        `<button data-act="ftab" data-arg="${x[0]}" class="${t===x[0]?"on":""}">${T(x[1])}</button>`).join("")}
+    </div>
+  </section>
+  ${body}
+  <div style="height:26px"></div>`;
+};
+AFTER["#/family"] = [()=>{ if(S.ftab==="tree") wireTree(); }];
+
+/* --- person sheet --- */
+function openPerson(pid){
+  const p = P(pid); if(!p) return;
+  const sh = shares(), s = sh[pid], g = gapsFor(p);
+  const sp = spouseOf(pid), kids = kidsOf(pid), par = parentsOf(pid);
+  const sibs = (childUnion(pid)?childUnion(pid).kids:[]).filter(k=>k!==pid);
+  const st = S.stories.filter(x=>x.p===pid);
+  const rel = (ids,lbl) => ids.length ? `<div style="margin-bottom:11px"><div class="eyebrow dim"
+    style="margin-bottom:7px">${lbl}</div><div class="wrap">${ids.map(i=>{const q=P(i);return q?
+    `<button class="chip" data-act="person" data-arg="${i}">${esc(q.n.split(" ")[0])}${q.d?" †":""}</button>`:"";}).join("")}</div></div>`:"";
+  sheet(T(p.role||"Family member"), esc(p.n), `
+    <div class="row" style="gap:14px;align-items:flex-start">
+      <span class="av lg ${p.d?"dec":""}" style="width:66px;height:66px">${p.photo?`<img src="${p.photo}" alt="">`:esc(initials(p.n))}</span>
+      <div style="flex:1;min-width:0">
+        <div class="small strong">${esc(lifespan(p))}${p.d?" · deceased":""}</div>
+        ${s?`<div class="tag bronze" style="margin-top:8px">${shareLabel(s)} of residue · ${money(netEstate()/2*s)}</div>`:""}
+        ${p.me?`<div class="tag" style="margin-top:8px">${T("This is you")}</div>`:""}
+      </div>
+    </div>
+    ${p.note?`<p class="body" style="margin:15px 0 0">${esc(p.note)}</p>`:""}
+    <div class="row" style="gap:7px;margin:16px 0 4px;flex-wrap:wrap">
+      <button class="btn sm" data-act="edit-person" data-arg="${pid}">${ico("edit",13)} ${T("Details")}</button>
+      <button class="btn ghost sm" data-act="photo" data-arg="${pid}">${ico("camera",13)} ${T("Photo")}</button>
+      <button class="btn ghost sm" data-act="add-rel" data-arg="${pid}">${ico("plus",13)} ${T("Relative")}</button>
+      <button class="btn ghost sm" data-act="invite" data-arg="${pid}">${ico("share",13)} ${T("Invite")}</button>
+    </div>
+    ${g.length?`<div class="card" style="margin-top:14px;border-left:2px solid var(--warn)">
+      <div class="eyebrow" style="color:var(--warn)">${T("Outstanding")}</div>
+      <p class="small" style="margin:8px 0 11px">We still need ${g.join(", ")} for ${esc(p.n.split(" ")[0])}.
+        The Master requires this before distribution.</p>
+      <button class="btn sm bronze" data-act="edit-person" data-arg="${pid}">Complete now</button></div>`:""}
+    <div class="rule" style="margin:18px 0 16px"></div>
+    ${rel(par,T("Parents"))}${rel(sp?[sp]:[],T("Spouse"))}${rel(sibs,T("Siblings"))}${rel(kids,T("Children"))}
+    <div class="rule" style="margin:6px 0 16px"></div>
+    <div class="between" style="margin-bottom:11px">
+      <div class="eyebrow">${T("Stories & memories")}</div>
+      <button class="link" data-act="story-new" data-arg="${pid}">${T("Add")}</button></div>
+    ${st.length ? st.map(x=>`<div class="card flat" style="margin-bottom:9px">
+        <div class="h-card" style="font-size:15px">${esc(x.t)}</div>
+        <p class="small" style="margin:7px 0 8px">${esc(x.x)}</p>
+        <div class="tiny">${esc(x.by)} · ${fmtDate(x.on)}</div></div>`).join("")
+      : `<div class="empty"><div class="small">No memories recorded yet.</div>
+         <button class="btn sm ghost" style="margin-top:11px" data-act="story-new" data-arg="${pid}">Write the first</button></div>`}
+    ${p.idNo||p.tel||p.email?`<div class="rule" style="margin:18px 0 12px"></div>
+      <div class="eyebrow" style="margin-bottom:8px">On record</div>
+      ${p.idNo?`<div class="kv"><b>${T("Identity number")}</b><span class="mono">${esc(p.idNo)}</span></div>`:""}
+      ${p.tel?`<div class="kv"><b>${T("Telephone")}</b><span style="font-size:13px">${esc(p.tel)}</span></div>`:""}
+      ${p.email?`<div class="kv"><b>Email</b><span style="font-size:12.5px">${esc(p.email)}</span></div>`:""}`:""}
+    <div style="height:10px"></div>`);
+}
+
+/* --- forms: edit, add relative, invite, story, photo --- */
+function editPerson(pid){
+  const p = P(pid);
+  sheet("Update record", "Details for "+esc(p.n.split(" ")[0]), `
+    <form data-form="person" data-arg="${pid}">
+      <label class="f"><span>${T("Full name")}</span><input class="inp" name="n" value="${esc(p.n)}" required></label>
+      <label class="f"><span>${T("Date of birth")}</span><input class="inp" name="b" type="date" value="${p.b||""}"></label>
+      <label class="f"><span>Date of death (if applicable)</span><input class="inp" name="d" type="date" value="${p.d||""}"></label>
+      <label class="f"><span>${T("Identity number")}</span><input class="inp" name="idNo" value="${esc(p.idNo||"")}" placeholder="e.g. 680217 5390 08 1"></label>
+      <label class="f"><span>${T("Telephone")}</span><input class="inp" name="tel" type="tel" value="${esc(p.tel||"")}"></label>
+      <label class="f"><span>Email</span><input class="inp" name="email" type="email" value="${esc(p.email||"")}"></label>
+      <label class="f"><span>Note for the file</span><textarea class="inp" name="note">${esc(p.note||"")}</textarea></label>
+      <button class="btn full" type="submit">Save to the estate file</button>
+      <p class="tiny" style="margin-top:12px">Changes are logged and visible to your estate practitioner.</p>
+    </form>`);
+}
+function addRelative(pid){
+  const p = P(pid);
+  sheet("Grow the tree", "Add a relative", `
+    <form data-form="rel" data-arg="${pid}">
+      <label class="f"><span>Relationship to ${esc(p.n.split(" ")[0])}</span>
+        <select class="inp" name="rel">
+          <option value="child">${T("Children")}</option><option value="spouse">${T("Spouse")}</option>
+          <option value="sibling">${T("Siblings")}</option><option value="parent">${T("Parents")}</option>
+        </select></label>
+      <label class="f"><span>${T("Full name")}</span><input class="inp" name="n" required placeholder="Given name and surname"></label>
+      <label class="f"><span>Sex</span><select class="inp" name="s"><option value="f">Female</option><option value="m">Male</option></select></label>
+      <label class="f"><span>Date of birth</span><input class="inp" name="b" type="date"></label>
+      <label class="f"><span>Date of death (if applicable)</span><input class="inp" name="d" type="date"></label>
+      <button class="btn full" type="submit">Add to the family tree</button>
+      <p class="tiny" style="margin-top:12px">Adding an heir may change the shares shown. Nothing is final until
+        the Master approves the Liquidation &amp; Distribution account.</p>
+    </form>`);
+}
+function inviteFamily(pid){
+  const opts = S.people.filter(p=>!p.d).map(p=>`<option value="${p.id}" ${p.id===pid?"selected":""}>${esc(p.n)}</option>`).join("");
+  sheet("Bring them in", "Invite family", `
+    <form data-form="invite">
+      <label class="f"><span>Who are you inviting?</span><select class="inp" name="p">${opts}</select></label>
+      <label class="f"><span>Email or mobile number</span><input class="inp" name="to" required placeholder="name@example.com or +27 …"></label>
+      <label class="f"><span>Message (optional)</span><textarea class="inp" name="m"
+        placeholder="Amai's tree is on the Chingono portal now — come and add what you remember."></textarea></label>
+      <button class="btn full" type="submit">Send invitation</button>
+      <p class="tiny" style="margin-top:12px">They receive a private link. They can read the tree and add
+        memories, but only you and your practitioner can change legal details.</p>
+    </form>`);
+}
+function newStory(pid){
+  const opts = S.people.map(p=>`<option value="${p.id}" ${p.id===pid?"selected":""}>${esc(p.n)}</option>`).join("");
+  sheet("For the generations", "Record a memory", `
+    <form data-form="story">
+      <label class="f"><span>About whom</span><select class="inp" name="p">${opts}</select></label>
+      <label class="f"><span>Title</span><input class="inp" name="t" required placeholder="The first ten head"></label>
+      <label class="f"><span>The memory</span><textarea class="inp" name="x" required style="height:130px"
+        placeholder="Write it as you would tell it."></textarea></label>
+      <label class="f"><span>Recorded by</span><input class="inp" name="by" value="${esc(S.user.name)}"></label>
+      <button class="btn full" type="submit">Keep this memory</button>
+    </form>`);
+}
+function pickPhoto(pid){
+  const inp = document.createElement("input");
+  inp.type="file"; inp.accept="image/*";
+  inp.onchange = () => {
+    const f = inp.files[0]; if(!f) return;
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas"), s = 168;
+        c.width=c.height=s; const cx=c.getContext("2d");
+        const m = Math.min(img.width,img.height);
+        cx.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s);
+        P(pid).photo = c.toDataURL("image/jpeg",.72);
+        save(); closeAll(); render(); toast("Photograph added to the tree"); 
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  };
+  inp.click();
+}
+
+/* ============================================================
+   7. LIVESTOCK  +  DIGITAL TWIN
+   ============================================================ */
+const herdTotal = () => S.herds.reduce((a,h)=>a+h.cnt,0);
+const herdValue = () => S.herds.reduce((a,h)=>a+h.val,0);
+
+function kraalSVG(){
+  const W = 480, H = 380;
+  return `<svg id="kraal" viewBox="0 0 ${W} ${H}">
+    <rect width="${W}" height="${H}" fill="#f2efe8"/>
+    <path d="M0 0h${W}v${H}H0z" fill="none" stroke="rgba(20,17,15,.12)"/>
+    ${[...Array(12)].map((_,i)=>`<path d="M0 ${i*32}h${W}" stroke="rgba(20,17,15,.03)"/>`).join("")}
+    <path d="M8 348c60-28 90-96 176-104s150-52 288-64" fill="none" stroke="#b9c6b0" stroke-width="7"
+      stroke-linecap="round" opacity=".7"/>
+    <text x="238" y="370" class="zlabel">Mazowe river</text>
+    ${S.zones.map(z=>`<g><rect class="zone ${z.k}" x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="2"/>
+      <text class="zlabel" x="${z.x+6}" y="${z.y+13}">${esc(z.t)}</text></g>`).join("")}
+    ${S.waters.map(w=>`<g><circle class="water" cx="${w.x}" cy="${w.y}" r="7"/>
+      <text class="zlabel" x="${w.x+11}" y="${w.y+3}">${esc(w.t)}</text></g>`).join("")}
+    <g stroke="rgba(20,17,15,.22)" stroke-dasharray="4 4" fill="none">
+      <path d="M153 150v-46M208 198h54M332 240h14M262 118h-54"/></g>
+    ${S.herds.map(h=>`<g class="herd" data-herd="${h.id}">
+      <circle class="halo" cx="${h.x}" cy="${h.y}" r="21"/>
+      <circle class="hb" cx="${h.x}" cy="${h.y}" r="14"/>
+      <text x="${h.x}" y="${h.y+3.5}" text-anchor="middle">${h.cnt}</text>
+      <text x="${h.x}" y="${h.y+27}" text-anchor="middle" font-size="7.5" fill="#736a62"
+        letter-spacing=".1em">${esc(h.sp.toUpperCase())}</text></g>`).join("")}
+    <g transform="translate(${W-92},${H-30})">
+      <path d="M0 0h74" stroke="rgba(20,17,15,.5)"/><path d="M0 -4v8M74 -4v8" stroke="rgba(20,17,15,.5)"/>
+      <text x="37" y="-7" text-anchor="middle" font-size="7.5" fill="#736a62" letter-spacing=".1em">500 M</text></g>
+  </svg>`;
+}
+ROUTES["#/livestock"] = () => `
+  ${pageHead("Novel to our practice","<em>Livestock</em> register",
+    "Cattle, goats and sheep held by the estate — inventoried, valued and tracked through births, deaths and transfers until distribution.")}
+  <section class="sec tight">
+    <div class="grid3">
+      <div class="stat"><div class="k">${T("Animals")}</div><div class="v">${herdTotal()}</div><div class="d">4 ${T("The herds").toLowerCase()}</div></div>
+      <div class="stat"><div class="k">${T("Value")}</div><div class="v">${kmoney(herdValue())}</div><div class="d">14 Jul 2026</div></div>
+      <div class="stat"><div class="k">Under usufruct</div><div class="v">46</div><div class="d">goat flock</div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">${T("The herds")}</div>
+      <h2 class="h-sec">${T("Register")}</h2></div>
+      <button class="link" data-act="move-new">${T("Record a movement")}</button></div>
+    <div class="list">
+      ${S.herds.map(h=>itemRow({ic:"cow",t:h.n,s:h.breed+" · "+h.zone+" · brand "+h.brand,
+        r:h.cnt,ru:h.sp,act:"herd",arg:h.id})).join("")}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">${T("Digital twin")} <span class="tag ok"
+      style="margin-left:6px"><i class="pulse"></i>Live</span></div>
+      <h2 class="h-sec">Where the animals <em>are</em></h2></div></div>
+    ${kraalSVG()}
+    <p class="tiny" style="margin-top:11px">Tap a herd marker for its inventory and movement history.
+      Counts are linked to the register above and to the valuation lodged with the Master.</p>
+  </section>
+  <section class="sec">
+    <div class="card flat">
+      <div class="eyebrow">Why we do this</div>
+      <p class="small" style="margin:9px 0 0">Livestock is the asset most often lost between death and
+        distribution. A branded, counted, mapped herd is a herd that reaches the heirs intact.</p>
+    </div>
+  </section>
+  <div style="height:26px"></div>`;
+AFTER["#/livestock"] = [()=>{
+  const k = $("#kraal"); if(!k) return;
+  k.addEventListener("click", e=>{ const g=e.target.closest("[data-herd]"); if(g) openHerd(g.getAttribute("data-herd")); });
+}];
+function openHerd(id){
+  const h = S.herds.find(x=>x.id===id); if(!h) return;
+  sheet(h.sp+" · "+h.zone, esc(h.n), `
+    <div class="grid3">
+      <div class="stat"><div class="k">${T("Head")}</div><div class="v">${h.cnt}</div></div>
+      <div class="stat"><div class="k">${T("Value")}</div><div class="v">${kmoney(h.val)}</div></div>
+      <div class="stat"><div class="k">Per head</div><div class="v">${kmoney(Math.round(h.val/h.cnt))}</div></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="kv"><b>${T("Breed")}</b><span>${esc(h.breed)}</span></div>
+      <div class="kv"><b>${T("Brand / mark")}</b><span class="mono">${esc(h.brand)}</span></div>
+      <div class="kv"><b>${T("Location")}</b><span>${esc(h.zone)}</span></div>
+      <div class="kv"><b>${T("Last verified")}</b><span>14 Jul 2026</span></div>
+    </div>
+    ${h.note?`<p class="small" style="margin:14px 0 0">${esc(h.note)}</p>`:""}
+    <button class="btn full" style="margin-top:15px" data-act="move-new" data-arg="${h.id}">${T("Record a movement")}</button>
+    <div class="rule" style="margin:20px 0 15px"></div>
+    <div class="eyebrow" style="margin-bottom:13px">${T("Movement history")}</div>
+    <div class="tl">${h.moves.map(m=>`<div class="step done" style="padding-bottom:16px">
+      <span class="kn">${ico("check",11,2)}</span>
+      <h4 style="font-size:14.5px">${esc(m.t)}</h4>
+      <p class="small" style="margin:0">${esc(m.n)}</p>
+      <div class="tiny" style="margin-top:5px">${fmtDate(m.on)}</div></div>`).join("")}</div>
+    <div style="height:6px"></div>`);
+}
+function newMovement(hid){
+  const opts = S.herds.map(h=>`<option value="${h.id}" ${h.id===hid?"selected":""}>${esc(h.n)}</option>`).join("");
+  sheet("Keep the count honest", "Record a movement", `
+    <form data-form="move">
+      <label class="f"><span>Herd</span><select class="inp" name="h">${opts}</select></label>
+      <label class="f"><span>Type</span><select class="inp" name="t">
+        <option value="Births">${T("Births")}</option><option value="Loss">${T("Loss or death")}</option>
+        <option value="Sale">${T("Sale")}</option><option value="Transfer in">${T("Transfer in")}</option>
+        <option value="Transfer out">${T("Transfer out")}</option><option value="Count verified">${T("Count verified")}</option>
+      </select></label>
+      <label class="f"><span>Change in head (use − for a decrease)</span>
+        <input class="inp" name="q" type="number" value="0" step="1"></label>
+      <label class="f"><span>Note</span><textarea class="inp" name="n" placeholder="Who counted, who witnessed, where"></textarea></label>
+      <button class="btn full" type="submit">Enter in the register</button>
+      <p class="tiny" style="margin-top:12px">Movements are timestamped and reported to your practitioner.
+        The valuation is adjusted at the ruling per-head value.</p>
+    </form>`);
+}
+
+/* ============================================================
+   8. CLIENT — DOCUMENTS, ASSETS, BENEFICIARIES, TASKS
+   ============================================================ */
+const DOCTAG = {ok:["On file","ok"], action:["Action needed","alert"], missing:["Missing","alert"], pending:["With us","warn"]};
+ROUTES["#/documents"] = () => {
+  const groups = [...new Set(S.docs.map(d=>d.k))];
+  const act = actionDocs();
+  return `
+  ${pageHead("Secure vault","My will <em>documents</em>",
+    "Every document relating to the estate in one place. Items marked in red need something from you.")}
+  <section class="sec tight">
+    <button class="card press" data-act="doc-upload" style="width:100%;text-align:left;border-left:2px solid var(--bronze)">
+      <div class="between"><div class="row" style="gap:12px">
+        <span class="ic" style="width:34px;height:34px;border:1px solid var(--line);display:grid;place-items:center;color:var(--bronze)">${ico("upload",17)}</span>
+        <div><div class="h-card">${T("Upload a document")}</div>
+        <div class="tiny" style="margin-top:3px">ID, certificate, deed or statement</div></div></div>${chev}</div>
+    </button>
+  </section>
+  ${act.length?`<section class="sec">
+    <div class="eyebrow" style="color:var(--alert);margin-bottom:11px">Needs you (${act.length})</div>
+    <div class="list">${act.map(d=>itemRow({ic:"bell",t:d.n,s:d.d,tag:DOCTAG[d.st][0],tagk:"alert",
+      act:"doc",arg:d.id})).join("")}</div>
+  </section>`:""}
+  ${groups.map(g=>`<section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">${esc(g)}</div>
+    <div class="list">${S.docs.filter(d=>d.k===g).map(d=>itemRow({ic:"doc",t:d.n,
+      s:d.d+(d.sz?" · "+d.sz:""),tag:DOCTAG[d.st][0],tagk:DOCTAG[d.st][1],act:"doc",arg:d.id})).join("")}</div>
+  </section>`).join("")}
+  <section class="sec"><div class="card flat">
+    <div class="eyebrow">${ico("shield",13)} Held in trust</div>
+    <p class="small" style="margin:9px 0 0">Documents are stored encrypted and released only to you, your
+      practitioner and the Master of the High Court. Nothing is shared with any third party.</p>
+  </div></section>
+  <div style="height:26px"></div>`;
+};
+function openDoc(id){
+  const d = S.docs.find(x=>x.id===id); if(!d) return;
+  const t = DOCTAG[d.st];
+  sheet(d.k, esc(d.n), `
+    <div class="ph" style="aspect-ratio:3/4;max-height:240px">
+      <div style="text-align:center">${ico("doc",34)}
+      <div class="tiny" style="margin-top:9px">${d.sz?"Preview · "+d.sz:"Not yet on file"}</div></div></div>
+    <div class="card" style="margin-top:14px">
+      <div class="kv"><b>Status</b><span><span class="tag ${t[1]}">${t[0]}</span></span></div>
+      <div class="kv"><b>Category</b><span>${esc(d.k)}</span></div>
+      <div class="kv"><b>Added</b><span>${d.on?fmtDate(d.on):"—"}</span></div>
+      <div class="kv"><b>Matter</b><span>${esc(S.estate.ref)}</span></div>
+    </div>
+    <p class="small" style="margin:14px 0 0">${esc(d.d)}</p>
+    <div class="row" style="gap:8px;margin-top:16px;flex-wrap:wrap">
+      ${d.st==="action"?`<button class="btn sm" data-act="sign" data-arg="${d.id}">Sign electronically</button>`:""}
+      ${d.st==="missing"?`<button class="btn sm" data-act="doc-upload" data-arg="${d.id}">Upload now</button>`:""}
+      <button class="btn ghost sm" data-act="nyi">${ico("eye",13)} Open</button>
+      <button class="btn ghost sm" data-act="nyi">${ico("share",13)} Share with heir</button>
+    </div>
+    <div style="height:8px"></div>`);
+}
+function uploadDoc(id){
+  const d = id ? S.docs.find(x=>x.id===id) : null;
+  sheet("Add to the file", "Upload a document", `
+    <form data-form="upload" data-arg="${id||""}">
+      <label class="f"><span>Document name</span><input class="inp" name="n" required value="${d?esc(d.n):""}"></label>
+      <label class="f"><span>Category</span><select class="inp" name="k">
+        ${["Identity","Master","Property","Valuation","Financial","Will","Other"].map(k=>
+          `<option ${d&&d.k===k?"selected":""}>${k}</option>`).join("")}</select></label>
+      <label class="f"><span>Choose a file or photograph</span>
+        <input class="inp" name="f" type="file" accept="image/*,.pdf" style="height:auto;padding:11px 12px"></label>
+      <label class="f"><span>Note for your practitioner</span><textarea class="inp" name="note"></textarea></label>
+      <button class="btn full" type="submit">${T("Upload securely")}</button>
+      <p class="tiny" style="margin-top:12px">Certified copies must be certified within the last three months.
+        A clear photograph taken on your phone is acceptable.</p>
+    </form>`);
+}
+
+ROUTES["#/assets"] = () => {
+  const ks = [...new Set(S.assets.map(a=>a.k))];
+  const rows = ks.map((k,i)=>({m:k,v:S.assets.filter(a=>a.k===k).reduce((x,y)=>x+y.v,0),
+    c:["#14110f","#8c6f47","#b8975f","#6d635c","#4f6b46","#9a6b2f","#3b3430"][i%7]}));
+  return `
+  ${pageHead("Inventory","Accounts &amp; <em>assets</em>",
+    "Everything recorded as part of the estate. Values are estimates pending the final account.")}
+  <section class="sec tight">
+    <div class="card">
+      <div class="between" style="align-items:center">
+        <div>
+          <div class="eyebrow">Gross value</div>
+          <div class="num" style="font-size:27px;margin:7px 0 3px">${money(grossAssets())}</div>
+          <div class="tiny">${S.assets.length} items · ${ks.length} classes</div>
+        </div>
+        ${donut(rows,104)}
+      </div>
+      <div class="rule" style="margin:15px 0 12px"></div>
+      <div class="wrap">${rows.map(r=>`<span class="tag" style="border-color:var(--line)">
+        <i class="sw" style="background:${r.c}"></i>${esc(r.m)} ${Math.round(r.v/grossAssets()*100)}%</span>`).join("")}</div>
+    </div>
+  </section>
+  ${ks.map(k=>`<section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">${esc(k)}</div>
+    <div class="list">${S.assets.filter(a=>a.k===k).map(a=>itemRow({ic:a.ic,t:a.n,s:a.d,
+      r:kmoney(a.v),ru:a.st,act:"asset",arg:a.id})).join("")}</div>
+  </section>`).join("")}
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">Against the estate</div>
+      <h2 class="h-sec">Liabilities</h2></div><span class="tag">${money(totalLiabs())}</span></div>
+    <div class="list">${S.liabs.map(l=>itemRow({ic:"minus",t:l.n,s:l.st,r:kmoney(l.v)})).join("")}</div>
+  </section>
+  <section class="sec">
+    <button class="btn ghost full" data-act="asset-new">${ico("plus",14)} Tell us about another asset</button>
+  </section>
+  <div style="height:26px"></div>`;
+};
+function openAsset(id){
+  const a = S.assets.find(x=>x.id===id); if(!a) return;
+  sheet(a.k, esc(a.n), `
+    <div class="card">
+      <div class="kv"><b>Value</b><span style="font-size:17px">${money(a.v)}</span></div>
+      <div class="kv"><b>Status</b><span>${esc(a.st)}</span></div>
+      <div class="kv"><b>Detail</b><span style="font-size:12.5px;max-width:22ch">${esc(a.d)}</span></div>
+      <div class="kv"><b>Share of gross</b><span>${(a.v/grossAssets()*100).toFixed(1)}%</span></div>
+    </div>
+    ${a.link?`<a class="btn full" style="margin-top:13px" href="${a.link}" data-act="close">Open the register</a>`:""}
+    <div class="rule" style="margin:18px 0 14px"></div>
+    <div class="eyebrow" style="margin-bottom:10px">On distribution</div>
+    <p class="small" style="margin:0">Half of this asset falls into the surviving spouse's share of the joint
+      estate. The remaining half forms part of the residue divided among the children.</p>
+    <div class="row" style="gap:8px;margin-top:16px">
+      <button class="btn ghost sm" data-act="nyi">${ico("doc",13)} Valuation</button>
+      <button class="btn ghost sm" data-act="nyi">${ico("chat",13)} Query this</button>
+    </div><div style="height:8px"></div>`);
+}
+function newAsset(){
+  sheet("Nothing overlooked", "Add an asset", `
+    <form data-form="asset">
+      <label class="f"><span>What is it?</span><input class="inp" name="n" required placeholder="e.g. Stand 22 Chitungwiza"></label>
+      <label class="f"><span>Class</span><select class="inp" name="k">
+        ${["Immovable","Account","Policy","Investment","Vehicle","Livestock","Movable","Cash","Claim"].map(k=>`<option>${k}</option>`).join("")}</select></label>
+      <label class="f"><span>Estimated value (R)</span><input class="inp" name="v" type="number" min="0" value="0"></label>
+      <label class="f"><span>Reference or description</span><input class="inp" name="d" placeholder="Deed, account or registration number"></label>
+      <button class="btn full" type="submit">Submit for verification</button>
+      <p class="tiny" style="margin-top:12px">We verify every asset independently before it enters the account.</p>
+    </form>`);
+}
+
+ROUTES["#/beneficiaries"] = () => {
+  const sh = shares(), res = netEstate()/2;
+  const list = Object.entries(sh).sort((a,b)=>b[1]-a[1]);
+  return `
+  ${pageHead("Who receives what","<em>Beneficiaries</em>",
+    "Each heir's share of the residue. Where a child predeceased the testator, that share passes to their own children — per stirpes.")}
+  <section class="sec tight">
+    <div class="card">
+      <div class="eyebrow">Residue for division</div>
+      <div class="num" style="font-size:26px;margin:8px 0 4px">${money(res)}</div>
+      <div class="tiny">After the surviving spouse's half share of the joint estate</div>
+      <div class="rule" style="margin:14px 0 12px"></div>
+      <div class="kv"><b>Surviving spouse</b><span>${esc(P("p2").n)} · ½</span></div>
+      <div class="kv"><b>Named heirs</b><span>${S.residueHeirs.length} children, equally</span></div>
+      <div class="kv"><b>By representation</b><span>${list.filter(([id])=>!S.residueHeirs.includes(id)).length} grandchildren</span></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">Shares of residue</div>
+    <div class="list">
+      ${list.map(([id,f])=>{const p=P(id);const rep=!S.residueHeirs.includes(id);
+        return itemRow({av:p.photo?`<img src="${p.photo}" alt="">`:initials(p.n),avc:p.d?"dec":"",
+          t:p.n+(p.me?" (you)":""),s:(rep?"By representation · ":"")+ (p.role||""),
+          r:shareLabel(f),ru:kmoney(res*f),act:"person",arg:id});}).join("")}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="card flat" style="border-left:2px solid var(--warn)">
+      <div class="eyebrow" style="color:var(--warn)">Per stirpes at work</div>
+      <p class="small" style="margin:9px 0 0">${esc(P("p7").n)} died in 2019, before his father.
+        His one-fifth share does not fall away and does not go to his brothers and sisters — it is divided
+        between his two children, ${esc(P("p17").n.split(" ")[0])} and ${esc(P("p18").n.split(" ")[0])},
+        who each receive ${shareLabel(sh["p17"])} of the residue.</p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="card ink">
+      <div class="eyebrow">Usufruct</div>
+      <h3 class="h-sec" style="color:var(--paper);margin:9px 0 8px">The goat flock</h3>
+      <p class="body">46 goats are held under your mother's usufruct. She has the use and the increase of them
+        for her lifetime; the animals themselves pass to the children on her death.</p>
+      <a class="btn onink ghost sm" style="margin-top:15px" href="#/livestock">Open the register</a>
+    </div>
+  </section>
+  <div style="height:26px"></div>`;
+};
+
+ROUTES["#/tasks"] = () => {
+  const mine = S.tasks.filter(t=>t.who==="client"), ours = S.tasks.filter(t=>t.who==="firm");
+  const open = mine.filter(t=>t.st==="open"), done = mine.filter(t=>t.st==="done");
+  return `
+  ${pageHead("Keeping pace","Tasks &amp; <em>reminders</em>",
+    "What we need from you, and what we are doing on your behalf.")}
+  <section class="sec tight">
+    <div class="grid3">
+      <div class="stat"><div class="k">${T("Yours")}</div><div class="v">${open.length}</div><div class="d">open</div></div>
+      <div class="stat"><div class="k">${T("Ours")}</div><div class="v">${ours.filter(t=>t.st==="open").length}</div><div class="d">in hand</div></div>
+      <div class="stat"><div class="k">${T("Done")}</div><div class="v">${done.length}</div><div class="d">this matter</div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">${T("For you to do")}</div>
+    <div class="list">${open.length?open.map(t=>{const d=due(t.due);
+      return `<div class="item">
+        <button class="ic" data-act="tick" data-arg="${t.id}" style="cursor:pointer"></button>
+        <button class="tx" data-act="task" data-arg="${t.id}" style="text-align:left;background:none">
+          <b>${esc(t.n)}</b><s>${esc(t.d)}</s></button>
+        <span class="tag ${d.k}">${d.t}</span></div>`;}).join("")
+      :`<div class="empty"><div class="small">${T("Nothing outstanding. Thank you.")}</div></div>`}</div>
+    <p class="tiny" style="margin-top:10px">Tap the square to mark a task complete.</p>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">${T("With our office")}</div>
+    <div class="list">${ours.map(t=>itemRow({ic:"briefcase",t:t.n,s:t.d,
+      tag:t.st==="done"?"Done":fmtShort(t.due),tagk:t.st==="done"?"ok":""})).join("")}</div>
+  </section>
+  ${done.length?`<section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">Completed</div>
+    <div class="list">${done.map(t=>itemRow({ic:"check",t:t.n,s:"Completed",tag:"Done",tagk:"ok"})).join("")}</div>
+  </section>`:""}
+  <section class="sec"><button class="btn ghost full" data-act="remind">${ico("bell",14)} Remind me on WhatsApp</button></section>
+  <div style="height:26px"></div>`;
+};
+function openTask(id){
+  const t = S.tasks.find(x=>x.id===id); if(!t) return;
+  const d = due(t.due);
+  sheet(t.who==="client"?T("Your task"):T("Our task"), esc(t.n), `
+    <p class="body" style="margin:0 0 15px">${esc(t.d)}</p>
+    <div class="card">
+      <div class="kv"><b>Due</b><span>${fmtDate(t.due)} <span class="tag ${d.k}" style="margin-left:6px">${d.t}</span></span></div>
+      <div class="kv"><b>Priority</b><span>${t.pri==="high"?"High":"Normal"}</span></div>
+      <div class="kv"><b>Owner</b><span>${t.who==="client"?esc(S.user.name):esc(S.estate.attorney)}</span></div>
+      <div class="kv"><b>Matter</b><span>${esc(S.estate.ref)}</span></div>
+    </div>
+    ${t.st==="open"&&t.who==="client"?`<button class="btn full" style="margin-top:15px"
+      data-act="tick" data-arg="${t.id}">${T("Mark as complete")}</button>`:""}
+    <button class="btn ghost full" style="margin-top:9px" data-act="askabout" data-arg="${t.id}">Ask about this</button>
+    <div style="height:8px"></div>`);
+}
+
+/* ============================================================
+   9. CLIENT — MESSAGES, LEGAL, READS, PROFILE
+   ============================================================ */
+ROUTES["#/messages"] = () => `
+  <section class="sec" style="padding-bottom:16px">
+    <div class="row">
+      <span class="av lg">GC</span>
+      <div style="flex:1;min-width:0">
+        <div class="eyebrow">Your practitioner</div>
+        <div class="h-sec" style="margin:5px 0 3px">${esc(S.estate.attorney)}</div>
+        <div class="tiny"><i class="pulse"></i>Online · replies within the hour</div>
+      </div>
+    </div>
+  </section>
+  <div class="rule"></div>
+  <section style="padding:18px 16px 6px">
+    <div class="tiny" style="text-align:center;margin-bottom:16px">Encrypted · Matter ${esc(S.estate.ref)}</div>
+    ${S.msgs.map((m,i)=>{
+      const day = new Date(m.at).toDateString();
+      const prev = i?new Date(S.msgs[i-1].at).toDateString():null;
+      return (day!==prev?`<div class="tiny" style="text-align:center;margin:16px 0 12px">${fmtDate(m.at)}</div>`:"")+
+        `<div class="msg ${m.who}">${esc(m.x)}<span class="t">${new Date(m.at).toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit"})}${m.who==="me"?" · read":""}</span></div>`;
+    }).join("")}
+  </section>
+  <form class="composer" data-form="msg">
+    <button class="iconbtn" type="button" data-act="doc-upload">${ico("plus",18)}</button>
+    <textarea class="inp" name="x" placeholder="Write a message…" style="height:44px;min-height:44px;padding:12px"></textarea>
+    <button class="btn sm" type="submit" style="height:44px;padding:0 15px">Send</button>
+  </form>`;
+AFTER["#/messages"] = [()=>{ setTimeout(()=>window.scrollTo(0,document.body.scrollHeight),60); }];
+
+ROUTES["#/legal"] = () => `
+  ${pageHead("We are here","Legal <em>support</em>",
+    "Reach your appointed attorney directly. Your matter is handled by "+esc(S.estate.attorney)+".")}
+  <section class="sec tight">
+    <div class="list">
+      ${itemRow({ic:"chat",t:"Chat with your lawyer",s:"Available Mon–Fri, 09:00–17:00",act:"tochat"})}
+      ${itemRow({ic:"phone",t:"Request a call back",s:S.firm.tel,act:"callback"})}
+      ${itemRow({ic:"mail",t:"Email our estates desk",s:S.firm.mail,act:"nyi"})}
+      ${itemRow({ic:"pin",t:"Visit our offices",s:S.firm.offices,act:"nyi"})}
+      ${itemRow({ic:"users",t:"Interpreter or sign language",
+        s:S.a11y.zsl?"ZSL interpreter booked for every appointment":"We will bring an interpreter in any of the sixteen languages",
+        tag:S.a11y.zsl?"On file":"",tagk:"ok",act:"zsl"})}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">Your team</div>
+    <div class="list">
+      ${itemRow({av:"GC",t:S.estate.attorney,s:"Senior Estate Practitioner · admitted 2004",act:"nyi"})}
+      ${itemRow({av:"BD",t:S.estate.paralogal||S.estate.paralegal,s:"Estate administrator · day-to-day file",act:"nyi"})}
+      ${itemRow({av:"SM",t:"S. Mabhena & Co",s:"Independent livestock valuer",act:"nyi"})}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">Frequently asked</div>
+    <div class="list">
+      ${[["How long does an estate take?","Six to eighteen months is normal. Ours average nine."],
+         ["Can I sell the farm before the estate is closed?","Not before the L&D account is confirmed. We can apply for consent in urgent cases."],
+         ["Who pays the estate's debts?","The estate does, from its own assets, before anything is distributed."],
+         ["What if an heir cannot be found?","Their share is held by the Guardian's Fund until they claim it."]].map((f,i)=>
+        `<button class="item" data-act="faq" data-arg="${i}"><span class="ic">${ico("scale",16)}</span>
+          <span class="tx"><b>${esc(f[0])}</b><s>${esc(f[1].slice(0,44))}…</s></span>${chev}</button>`).join("")}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="card ink">
+      <div class="eyebrow">Emergency</div>
+      <p class="body" style="margin:9px 0 0">If cattle are being removed from the farm, or property is being
+        occupied, telephone us immediately — do not wait for office hours.</p>
+      <a class="btn onink sm" style="margin-top:15px" href="tel:+27111234567">${ico("phone",13)} Call now</a>
+    </div>
+  </section>
+  <div style="height:26px"></div>`;
+
+ROUTES["#/reads"] = () => `
+  ${pageHead("Insights","Perspective, <em>not</em> just paperwork",
+    "We are dedicated to offering more than legal services.")}
+  <section class="sec tight">
+    ${S.reads.map(r=>`<button class="card press" data-act="read" data-arg="${esc(r.t)}"
+      style="width:100%;text-align:left;margin-bottom:10px">
+      <div class="eyebrow dim">${esc(r.k)} · ${fmtDate(r.on)} · ${r.min} min</div>
+      <div class="h-sec" style="margin:10px 0 8px;font-size:19px">${esc(r.t)}</div>
+      <p class="small" style="margin:0">${esc(r.x)}</p>
+      <div class="link" style="display:inline-block;margin-top:13px">Read</div></button>`).join("")}
+  </section>
+  <section class="sec">
+    <div class="card flat">
+      <div class="eyebrow">${ico("bird",13)} A note from our founder</div>
+      <p class="small" style="margin:9px 0 0">Our practice keeps a list of every bird recorded at Rufaro Farm —
+        163 species, including the Southern Ground Hornbill our clients' grandchildren now come to see.
+        An estate is not only what is counted; it is what is kept.</p>
+    </div>
+  </section>
+  <div style="height:26px"></div>`;
+
+ROUTES["#/profile"] = () => `
+  ${pageHead("Your account","Profile &amp; <em>security</em>")}
+  <section class="sec tight">
+    <div class="card row" style="gap:14px">
+      <span class="av lg">${initials(S.user.name)}</span>
+      <div style="flex:1;min-width:0">
+        <div class="h-card">${esc(S.user.name)}</div>
+        <div class="tiny" style="margin-top:4px">${esc(S.user.capacity)}</div>
+        <div class="tiny">${esc(S.user.email)}</div>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">${T("Security")}</div>
+    <div class="list">
+      ${itemRow({ic:"shield",t:"Biometric sign-in",s:"Face or fingerprint on this device",tag:"On",tagk:"ok",act:"nyi"})}
+      ${itemRow({ic:"clock",t:"Auto-lock",s:"After 3 minutes idle",tag:"3 min",act:"nyi"})}
+      ${itemRow({ic:"users",t:"Trusted family access",s:S.invites.filter(i=>i.s==="accepted").length+" people have read access",act:"invite"})}
+      ${itemRow({ic:"out",t:"Sign out of all devices",s:"Ends every session",act:"nyi"})}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">${T("This app")}</div>
+    <div class="list">
+      ${itemRow({ic:"book",t:"Language",s:LANG(S.lang).nat+" · "+LANGS.length+" official languages",
+        tag:COVTAG[LANG(S.lang).s][0],tagk:COVTAG[LANG(S.lang).s][1],act:"lang"})}
+      ${itemRow({ic:"users",t:"Sign language & accessibility",
+        s:S.a11y.zsl?"ZSL interpreter on your file":"Zimbabwean Sign Language, captions, plain language",
+        tag:S.a11y.zsl?"On":"",tagk:"ok",act:"zsl"})}
+      ${itemRow({ic:"plus",t:"Install on this phone",s:"Add Chingono to your home screen",act:"install"})}
+      ${itemRow({ic:"cog",t:"Switch to practice console",s:"Admin CRM perspective",act:"switch"})}
+      ${itemRow({ic:"trash",t:"Reset demo data",s:"Restores the sample estate",act:"reset"})}
+    </div>
+  </section>
+  <section class="sec"><div class="tiny">Version 1.0 · offline-ready ·
+    © 2026 ${esc(S.firm.name)}</div></section>
+  <div style="height:26px"></div>`;
+
+/* ============================================================
+   10. ADMIN CRM  —  the practice console
+   ============================================================ */
+const STAGES = ["Instructed","Reported to Master","Letters issued","s29 advertised","Assets & valuation",
+                "Liabilities settled","L&D lodged","Open for inspection","Distribution","Closed"];
+const live = () => S.matters.filter(m=>m.st!=="Closed");
+const aum  = () => live().reduce((a,m)=>a+m.val,0);
+const feeEst = m => Math.round(m.val*0.035);
+const riskTag = r => r==="high"?`<span class="tag alert">High risk</span>`:
+                     r==="med"?`<span class="tag warn">Watch</span>`:`<span class="tag ok">On track</span>`;
+const M = ref => S.matters.find(m=>m.ref===ref);
+
+ROUTES["#/a"] = () => {
+  const q = S.queue.length, msgs = S.matters.reduce((a,m)=>a+m.msgs,0);
+  const docs = S.matters.reduce((a,m)=>a+m.docs,0);
+  const stageRows = STAGES.map((s,i)=>({m:String(i+1),v:S.matters.filter(m=>m.stage===i+1).length||0}));
+  const avgTree = Math.round(S.matters.reduce((a,m)=>a+m.tree,0)/S.matters.length);
+  return `
+  <section class="hero" style="padding:26px 18px 20px">${eagle}<div class="inner">
+    <div class="eyebrow">Practice desk · ${today.toLocaleDateString("en-ZA",{weekday:"long",day:"numeric",month:"long"})}</div>
+    <h1 class="display" style="font-size:27px">Good morning,<br><em>Advocate.</em></h1>
+    <p class="body">${live().length} live matters · ${money(aum())} under administration ·
+      ${q} document${q===1?"":"s"} awaiting your review.</p>
+  </div></section>
+
+  <section class="sec tight">
+    <div class="grid2 stagger">
+      <button class="stat press" data-nav="#/a/queue" style="text-align:left">
+        <div class="k">Awaiting review</div><div class="v">${q}</div><div class="d">oldest 25 Jul</div></button>
+      <button class="stat press" data-nav="#/a/inbox" style="text-align:left">
+        <div class="k">Unread client messages</div><div class="v">${msgs}</div><div class="d">across ${S.matters.filter(m=>m.msgs).length} matters</div></button>
+      <div class="stat"><div class="k">Outstanding documents</div><div class="v">${docs}</div><div class="d">chased weekly</div></div>
+      <div class="stat"><div class="k">Fees in pipeline</div><div class="v">${kmoney(live().reduce((a,m)=>a+feeEst(m),0))}</div><div class="d">3.5% of gross</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">Priorities</div>
+      <h2 class="h-sec">What needs you first</h2></div><a class="link" href="#/a/matters">All matters</a></div>
+    <div class="list">
+      ${S.matters.filter(m=>m.risk!=="low"||m.msgs>0).slice(0,4).map(m=>itemRow({
+        ic:m.risk==="high"?"bell":"briefcase", t:m.est,
+        s:m.ref+" · "+m.st+(m.msgs?" · "+m.msgs+" unread":""),
+        tag:m.risk==="high"?"High risk":m.msgs?"Reply":"Watch", tagk:m.risk==="high"?"alert":"warn",
+        act:"matter", arg:m.ref})).join("")}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">Portfolio</div>
+      <h2 class="h-sec">Matters by stage</h2></div><span class="tag">${STAGES.length} stages</span></div>
+    <div class="card">${bars(stageRows)}
+      <div class="tiny" style="margin-top:8px">Horizontal axis: administration stage 1–10.
+        Two matters sit at inspection or beyond.</div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">Client engagement</div>
+      <h2 class="h-sec"><em>Family tree</em> adoption</h2></div><a class="link" href="#/a/engagement">Detail</a></div>
+    <div class="card">
+      <div class="between" style="align-items:flex-end">
+        <div><div class="num" style="font-size:25px">${avgTree}%</div>
+          <div class="tiny" style="margin-top:4px">average tree completeness</div></div>
+        <div style="width:52%">${spark(S.engagement)}</div>
+      </div>
+      <div class="rule" style="margin:14px 0 11px"></div>
+      <div class="tiny">Sessions on the family tree have risen every month since February.
+        Matters with a tree above 60% close on average 41 days sooner.</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">Activity</div>
+      <h2 class="h-sec">The day book</h2></div></div>
+    <div class="tl">
+      ${S.activity.map(a=>`<div class="step done" style="padding-bottom:15px">
+        <span class="kn">${ico("check",11,2)}</span>
+        <h4 style="font-size:14px">${esc(a.x)}</h4>
+        <div class="tiny" style="margin-top:4px">${esc(a.w)} · ${new Date(a.on).toLocaleString("en-ZA",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</div>
+      </div>`).join("")}
+    </div>
+  </section>
+  <section class="sec">
+    <button class="btn ghost full" data-act="switch">${ico("eye",14)} View as client</button>
+  </section>
+  <div style="height:26px"></div>`;
+};
+
+S.mfilter = S.mfilter || "live";
+ROUTES["#/a/matters"] = () => {
+  const f = S.mfilter;
+  let rows = S.matters.slice();
+  if(f==="live") rows = rows.filter(m=>m.st!=="Closed");
+  if(f==="risk") rows = rows.filter(m=>m.risk!=="low");
+  if(f==="mine") rows = rows.filter(m=>m.att==="G. Chingono");
+  if(f==="closed") rows = rows.filter(m=>m.st==="Closed");
+  rows.sort((a,b)=>b.val-a.val);
+  return `
+  ${pageHead("Practice book","<em>Matters</em>", rows.length+" of "+S.matters.length+" files · "+money(rows.reduce((a,m)=>a+m.val,0))+" gross")}
+  <section class="sec tight">
+    <div class="wrap">
+      ${[["live","Live"],["risk","Needs attention"],["mine","Mine"],["closed","Closed"],["all","All"]].map(x=>
+        `<button class="chip ${f===x[0]?"on":""}" data-act="mfilter" data-arg="${x[0]}">${x[1]}</button>`).join("")}
+    </div>
+  </section>
+  <section class="sec tight">
+    <div class="list">
+      ${rows.map(m=>`<button class="item" data-act="matter" data-arg="${m.ref}">
+        <span class="av sm">${esc(initials(m.cl))}</span>
+        <span class="tx"><b>${esc(m.est)}</b><s>${esc(m.ref)} · ${esc(STAGES[m.stage-1])} · ${esc(m.lang||"English")}${m.zsl?" · ZSL":""}</s>
+          <span style="display:block;margin-top:7px" class="bar"><i style="width:${m.stage*10}%"></i></span></span>
+        <span class="rt"><span class="v">${kmoney(m.val)}</span><span class="u">${m.stage}/10</span></span>
+      </button>`).join("")}
+    </div>
+  </section>
+  <section class="sec">
+    <button class="btn full" data-act="matter-new">${ico("plus",14)} Open a new matter</button>
+  </section>
+  <div style="height:26px"></div>`;
+};
+
+ROUTES["#/a/matter/"] = ref => {
+  const m = M(decodeURIComponent(ref));
+  if(!m) return pageHead("Not found","Matter not found");
+  const isMoyo = m.ref === S.estate.ref;
+  return `
+  <section class="sec">
+    <div class="eyebrow">${esc(m.ref)} · opened ${fmtDate(m.opened)}</div>
+    <h1 class="display" style="margin:9px 0 10px;font-size:26px">${esc(m.est)}</h1>
+    <div class="wrap">${riskTag(m.risk)}<span class="tag">${esc(m.att)}</span>
+      <span class="tag bronze">${esc(STAGES[m.stage-1])}</span></div>
+  </section>
+  <section class="sec tight">
+    <div class="grid3">
+      <div class="stat"><div class="k">Gross</div><div class="v">${kmoney(m.val)}</div></div>
+      <div class="stat"><div class="k">Fee (3.5%)</div><div class="v">${kmoney(feeEst(m))}</div></div>
+      <div class="stat"><div class="k">Tree</div><div class="v">${m.tree}<small>%</small></div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="card">
+      <div class="between"><div class="eyebrow">Stage ${m.stage} of 10</div>
+        <div class="tiny">${esc(m.st)}</div></div>
+      <div class="bar" style="margin:12px 0 13px"><i style="width:${m.stage*10}%"></i></div>
+      <div class="h-card">${esc(STAGES[m.stage-1])}</div>
+      <div class="row" style="gap:8px;margin-top:14px">
+        <button class="btn sm" data-act="stage+" data-arg="${m.ref}" ${m.stage>=10?"disabled":""}>Advance stage</button>
+        <button class="btn ghost sm" data-act="stage-" data-arg="${m.ref}" ${m.stage<=1?"disabled":""}>Step back</button>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">Client</div>
+    <div class="list">
+      ${itemRow({av:initials(m.cl),t:m.cl,s:"Heir & nominated executor · last active "+ago(m.act),act:"nyi"})}
+      ${itemRow({ic:"chat",t:"Open conversation",s:m.msgs?m.msgs+" unread":"No unread messages",
+        tag:m.msgs?String(m.msgs):"",tagk:m.msgs?"alert":"",act:"thread",arg:m.ref})}
+      ${itemRow({ic:"tree",t:"Family tree",s:m.tree+"% complete · nudge the family",act:"nudge",arg:m.ref})}
+      ${itemRow({ic:"book",t:"Language of the family",
+        s:(m.lang||"English")+(m.zsl?" · ZSL interpreter required":" · correspondence in "+(m.lang||"English")),
+        tag:m.zsl?"Interpreter":"",tagk:m.zsl?"alert":"",act:"langnote",arg:m.ref})}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">Outstanding from the client</div>
+    <div class="list">
+      ${m.docs ? S.queue.filter(q=>q.ref===m.ref).concat(
+          Array.from({length:Math.max(0,m.docs-S.queue.filter(q=>q.ref===m.ref).length)},(_,i)=>
+          ({n:["Certified identity document","Sworn valuation","Bond statement","Marriage certificate","Bank statements"][i%5],k:"Requested",on:""}))
+        ).map(d=>itemRow({ic:"doc",t:d.n,s:d.k+(d.on?" · received "+fmtShort(d.on):" · chased "+fmtShort("2026-07-24")),
+          tag:d.on?"Review":"Awaited",tagk:d.on?"warn":"",act:d.on?"review":"chase",arg:d.n})).join("")
+        : `<div class="empty"><div class="small">Nothing outstanding.</div></div>`}
+    </div>
+  </section>
+  ${isMoyo?`<section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">Estate detail</div>
+    <div class="list">
+      ${itemRow({ic:"wallet",t:"Accounts & assets",s:S.assets.length+" items · "+money(grossAssets()),act:"gonav",arg:"#/assets"})}
+      ${itemRow({ic:"cow",t:"Livestock register",s:herdTotal()+" animals · "+kmoney(herdValue()),act:"gonav",arg:"#/livestock"})}
+      ${itemRow({ic:"users",t:"Beneficiaries",s:Object.keys(shares()).length+" heirs · per stirpes applied",act:"gonav",arg:"#/beneficiaries"})}
+      ${itemRow({ic:"scroll",t:"Documents",s:S.docs.length+" on file · "+actionDocs().length+" outstanding",act:"gonav",arg:"#/documents"})}
+    </div>
+    <p class="tiny" style="margin-top:9px">Opens the client's own view of this matter, read-only for the practice.</p>
+  </section>`:""}
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">Practice actions</div>
+    <div class="grid2">
+      ${[["mail","Request a document","reqdoc"],["chat","Message the client","thread"],
+         ["edit","Add a file note","note"],["bell","Send a reminder","nudge"],
+         ["doc","Draft L&D account","nyi"],["chart","Fee estimate","fee"]].map(a=>
+        `<button class="card press" data-act="${a[2]}" data-arg="${m.ref}" style="text-align:left;padding:14px">
+          <span style="color:var(--bronze)">${ico(a[0],16)}</span>
+          <div class="h-card" style="margin-top:9px;font-size:14.5px">${a[1]}</div></button>`).join("")}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">File notes</div>
+    <div class="tl">
+      ${(m.notes||[{on:"2026-07-29T08:15",w:"G. Chingono",x:"Client confirmed he will sign the inventory this week. Kudzai's ID to be certified at SAPS Cape Town."},
+         {on:"2026-07-16T10:02",w:"B. Dube",x:"Livestock valuation received: R1 547 500 for 189 animals. Filed."},
+         {on:"2026-05-12T09:20",w:"G. Chingono",x:"Stage 5 opened — asset collection and valuation under way."}])
+        .map(n=>`<div class="step done" style="padding-bottom:15px"><span class="kn">${ico("check",11,2)}</span>
+          <h4 style="font-size:14px">${esc(n.w)}</h4>
+          <p class="small" style="margin:4px 0 0">${esc(n.x)}</p>
+          <div class="tiny" style="margin-top:5px">${new Date(n.on).toLocaleString("en-ZA",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</div></div>`).join("")}
+    </div>
+  </section>
+  <div style="height:26px"></div>`;
+};
+
+ROUTES["#/a/queue"] = () => `
+  ${pageHead("Review","Document <em>queue</em>",
+    S.queue.length+" items uploaded by clients and awaiting a decision.")}
+  <section class="sec tight">
+    ${S.queue.length ? S.queue.map(q=>`<div class="card" style="margin-bottom:10px">
+      <div class="between"><div style="min-width:0">
+        <div class="eyebrow dim">${esc(q.ref)} · ${esc(q.k)}</div>
+        <div class="h-card" style="margin:7px 0 4px">${esc(q.n)}</div>
+        <div class="tiny">${esc(q.cl)} · uploaded ${ago(q.on)}</div></div>
+        <span class="ic" style="width:34px;height:34px;border:1px solid var(--line);display:grid;place-items:center;color:var(--bronze)">${ico("doc",17)}</span></div>
+      <div class="row" style="gap:7px;margin-top:14px">
+        <button class="btn sm" data-act="approve" data-arg="${esc(q.n)}">Accept</button>
+        <button class="btn ghost sm" data-act="return" data-arg="${esc(q.n)}">Return to client</button>
+        <button class="btn ghost sm" data-act="nyi">${ico("eye",13)}</button>
+      </div></div>`).join("")
+    : `<div class="empty"><div class="h-card">The queue is clear</div>
+       <div class="small" style="margin-top:7px">Every client upload has been dealt with.</div></div>`}
+  </section>
+  <div style="height:26px"></div>`;
+
+ROUTES["#/a/inbox"] = () => `
+  ${pageHead("Correspondence","Client <em>inbox</em>",
+    S.matters.reduce((a,m)=>a+m.msgs,0)+" unread across the practice.")}
+  <section class="sec tight"><div class="list">
+    ${S.matters.filter(m=>m.st!=="Closed").sort((a,b)=>b.msgs-a.msgs).map(m=>itemRow({
+      av:initials(m.cl), t:m.cl, s:m.est+" · "+ago(m.act),
+      tag:m.msgs?m.msgs+" new":"", tagk:m.msgs?"alert":"", act:"thread", arg:m.ref})).join("")}
+  </div></section>
+  <section class="sec">
+    <div class="card flat"><div class="eyebrow">Service standard</div>
+      <p class="small" style="margin:9px 0 0">Our undertaking to clients is a reply within one working hour.
+        Current practice average: 34 minutes.</p></div>
+  </section>
+  <div style="height:26px"></div>`;
+
+ROUTES["#/a/engagement"] = () => {
+  const board = S.matters.slice().sort((a,b)=>b.tree-a.tree);
+  const joined = S.invites.filter(i=>i.s==="accepted").length;
+  return `
+  ${pageHead("Relationship","<em>Family tree</em> engagement",
+    "The tree is our warmest point of contact. Where families build it, administration moves faster and the next generation already knows us.")}
+  <section class="sec tight">
+    <div class="grid3">
+      <div class="stat"><div class="k">Avg. complete</div><div class="v">${Math.round(board.reduce((a,m)=>a+m.tree,0)/board.length)}<small>%</small></div></div>
+      <div class="stat"><div class="k">Relatives joined</div><div class="v">${joined+37}</div><div class="d">this year</div></div>
+      <div class="stat"><div class="k">Stories kept</div><div class="v">${S.stories.length+61}</div><div class="d">practice-wide</div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="card">
+      <div class="eyebrow">Monthly tree sessions</div>
+      <div style="margin-top:12px">${bars(S.engagement.map(e=>({m:e.m,v:e.v,c:"var(--bronze)"})))}</div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">By matter</div>
+    <div class="list">
+      ${board.map(m=>`<button class="item" data-act="nudge" data-arg="${m.ref}">
+        <span class="tx"><b>${esc(m.est)}</b><s>${esc(m.cl)} · ${m.tree}% complete</s>
+          <span class="bar" style="display:block;margin-top:7px"><i style="width:${m.tree}%"></i></span></span>
+        <span class="tag ${m.tree>=60?"ok":m.tree>=35?"warn":"alert"}">${m.tree>=60?"Engaged":m.tree>=35?"Warm":"Cold"}</span>
+      </button>`).join("")}
+    </div>
+    <p class="tiny" style="margin-top:10px">Tap a matter to send the family a gentle nudge.</p>
+  </section>
+  <section class="sec">
+    <div class="sechead"><div><div class="eyebrow">Section 6</div>
+      <h2 class="h-sec">Languages of our <em>families</em></h2></div>
+      <button class="link" data-act="lang">Change mine</button></div>
+    <div class="card">
+      ${(()=>{ const t={}; S.matters.forEach(m=>{ t[m.lang||"English"]=(t[m.lang||"English"]||0)+1; });
+        const rows=Object.entries(t).sort((a,b)=>b[1]-a[1]); const max=rows[0][1];
+        return rows.map(([k,v])=>`<div style="margin-bottom:11px">
+          <div class="between" style="margin-bottom:5px"><span class="small strong">${esc(k)}</span>
+            <span class="small">${v} matter${v>1?"s":""}</span></div>
+          <div class="bar"><i style="width:${v/max*100}%"></i></div></div>`).join(""); })()}
+      <div class="rule" style="margin:13px 0 11px"></div>
+      <div class="tiny">${S.matters.filter(m=>m.zsl).length} family requires a Zimbabwean Sign Language
+        interpreter. ${S.matters.filter(m=>(m.lang||"English")!=="English").length} of
+        ${S.matters.length} families do not correspond in English — the portal now speaks to them in
+        their own language, and the interface is being reviewed language by language.</div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="card ink"><div class="eyebrow">Practice note</div>
+      <p class="body" style="margin:9px 0 0">A cold tree is an early warning. In four of our last six contested
+        estates, the family tree had been left below 30% for more than sixty days.</p></div>
+  </section>
+  <div style="height:26px"></div>`;
+};
+
+ROUTES["#/a/reports"] = () => {
+  const byAtt = ["G. Chingono","B. Dube"].map((a,i)=>({m:a.split(" ")[1],
+    v:S.matters.filter(m=>m.att===a).length, c:i?"var(--bronze)":"var(--ink)"}));
+  const val = S.matters.slice().sort((a,b)=>b.val-a.val).slice(0,5);
+  return `
+  ${pageHead("Management information","<em>Reports</em>")}
+  <section class="sec tight">
+    <div class="grid2">
+      <div class="stat"><div class="k">Under administration</div><div class="v">${kmoney(aum())}</div><div class="d">${live().length} live matters</div></div>
+      <div class="stat"><div class="k">Closed YTD</div><div class="v">${S.matters.filter(m=>m.st==="Closed").length}</div><div class="d">avg. 9.2 months</div></div>
+      <div class="stat"><div class="k">Fees invoiced</div><div class="v">R 1.4m</div><div class="d">to 30 Jun</div></div>
+      <div class="stat"><div class="k">Livestock estates</div><div class="v">3</div><div class="d">412 animals</div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="card"><div class="eyebrow">Five largest estates</div>
+      <div style="margin-top:13px">${val.map(m=>`<div style="margin-bottom:11px">
+        <div class="between" style="margin-bottom:5px"><span class="small strong">${esc(m.est)}</span>
+          <span class="small">${kmoney(m.val)}</span></div>
+        <div class="bar"><i style="width:${m.val/val[0].val*100}%"></i></div></div>`).join("")}</div></div>
+  </section>
+  <section class="sec">
+    <div class="card"><div class="eyebrow">Files per practitioner</div>
+      <div style="margin-top:12px">${bars(byAtt)}</div></div>
+  </section>
+  <section class="sec">
+    <div class="list">
+      ${itemRow({ic:"doc",t:"Export practice register (CSV)",s:"All matters, stages and values",act:"export"})}
+      ${itemRow({ic:"chart",t:"Master's compliance report",s:"Statutory deadlines by matter",act:"nyi"})}
+      ${itemRow({ic:"cow",t:"Livestock across the practice",s:"412 animals · 3 estates",act:"nyi"})}
+    </div>
+  </section>
+  <div style="height:26px"></div>`;
+};
+
+ROUTES["#/a/settings"] = () => `
+  ${pageHead("Administration","Practice <em>settings</em>")}
+  <section class="sec tight">
+    <div class="card row" style="gap:14px">
+      <span class="av lg">GC</span>
+      <div><div class="h-card">${esc(S.admin.name)}</div>
+        <div class="tiny" style="margin-top:4px">${esc(S.admin.capacity)}</div>
+        <div class="tiny">${esc(S.admin.email)}</div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow" style="margin-bottom:11px">Practice</div>
+    <div class="list">
+      ${itemRow({ic:"users",t:"Team & permissions",s:"2 practitioners · 3 support staff",act:"nyi"})}
+      ${itemRow({ic:"scroll",t:"Document templates",s:"J294, J243, J190, L&D account",act:"nyi"})}
+      ${itemRow({ic:"bell",t:"Client reminder cadence",s:"Weekly, Tuesday 08:00",act:"nyi"})}
+      ${itemRow({ic:"tree",t:"Family tree nudges",s:"Automatic below 40% after 30 days",tag:"On",tagk:"ok",act:"nyi"})}
+      ${itemRow({ic:"book",t:"Languages & translation",
+        s:LANGS.filter(l=>l.s==="reviewed").length+" reviewed · "+LANGS.filter(l=>l.s==="partial").length+" partial · "+LANGS.filter(l=>l.s==="pending").length+" awaiting a reviewer",
+        act:"lang"})}
+      ${itemRow({ic:"shield",t:"Audit log",s:"Every change, every user",act:"nyi"})}
+    </div>
+  </section>
+  <section class="sec">
+    <div class="list">
+      ${itemRow({ic:"eye",t:"View as client",s:"Switch to the client perspective",act:"switch"})}
+      ${itemRow({ic:"trash",t:"Reset demo data",s:"Restores the sample practice",act:"reset"})}
+    </div>
+  </section>
+  <div style="height:26px"></div>`;
+
+/* ---- admin sheets ---- */
+function openThread(ref){
+  const m = M(ref);
+  const msgs = ref===S.estate.ref ? S.msgs : [
+    {who:"them",at:"2026-07-27T11:20",x:"Good day, I have uploaded the documents you asked for."},
+    {who:"me",at:"2026-07-27T11:52",x:"Received with thanks. I will revert once they are checked."}];
+  sheet(m.ref+" · "+m.est, esc(m.cl), `
+    <div style="max-height:44vh;overflow-y:auto;margin-bottom:14px">
+      ${msgs.map(x=>`<div class="msg ${x.who==="me"?(ref===S.estate.ref?"them":"me"):(ref===S.estate.ref?"me":"them")}"
+        style="max-width:88%">${esc(x.x)}<span class="t">${new Date(x.at).toLocaleString("en-ZA",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}</span></div>`).join("")}
+    </div>
+    <form data-form="reply" data-arg="${ref}">
+      <label class="f"><span>Reply as ${esc(S.admin.name)}</span>
+        <textarea class="inp" name="x" style="height:104px" required
+          placeholder="Keep it plain. No Latin unless it is unavoidable."></textarea></label>
+      <div class="row" style="gap:8px">
+        <button class="btn" type="submit">Send reply</button>
+        <button class="btn ghost" type="button" data-act="nyi">Attach</button>
+      </div>
+    </form>
+    <div class="rule" style="margin:18px 0 14px"></div>
+    <div class="eyebrow" style="margin-bottom:9px">Suggested replies</div>
+    <div class="wrap">
+      <button class="chip" data-act="nyi">Acknowledge receipt</button>
+      <button class="chip" data-act="nyi">Request certified copy</button>
+      <button class="chip" data-act="nyi">Explain the next step</button>
+    </div><div style="height:8px"></div>`);
+}
+function fileNote(ref){
+  sheet(ref, "Add a file note", `
+    <form data-form="note" data-arg="${ref}">
+      <label class="f"><span>Note</span><textarea class="inp" name="x" style="height:130px" required></textarea></label>
+      <label class="f"><span>Attribute to</span><select class="inp" name="w">
+        <option>G. Chingono</option><option>B. Dube</option></select></label>
+      <button class="btn full" type="submit">Save to the file</button>
+      <p class="tiny" style="margin-top:12px">File notes form part of the audit record and cannot be deleted.</p>
+    </form>`);
+}
+function requestDoc(ref){
+  const m = M(ref);
+  sheet(ref, "Request a document", `
+    <form data-form="reqdoc" data-arg="${ref}">
+      <label class="f"><span>From</span><input class="inp" value="${esc(m.cl)}" disabled></label>
+      <label class="f"><span>Document</span><select class="inp" name="n">
+        ${["Certified identity document","Sworn valuation","Bond statement","Marriage certificate",
+           "Bank statements","Death certificate (re-scan)","Livestock brand register"].map(x=>`<option>${x}</option>`).join("")}</select></label>
+      <label class="f"><span>Needed by</span><input class="inp" name="due" type="date" value="2026-08-14"></label>
+      <label class="f"><span>Reason shown to the client</span><textarea class="inp" name="why"
+        placeholder="The Master requires this before the account can be lodged."></textarea></label>
+      <button class="btn full" type="submit">Send request</button>
+    </form>`);
+}
+function nudgeFamily(ref){
+  const m = M(ref);
+  sheet(ref+" · "+m.tree+"% complete", "Nudge the family", `
+    <p class="body" style="margin:0 0 15px">A short, warm message asking ${esc(m.cl.split(" ")[0])} and the
+      family to add what is missing from their tree.</p>
+    <form data-form="nudge" data-arg="${ref}">
+      <label class="f"><span>Channel</span><select class="inp" name="ch">
+        <option>In-app notification</option><option>WhatsApp</option><option>Email</option><option>All three</option></select></label>
+      <label class="f"><span>Message</span><textarea class="inp" name="x" style="height:120px">Dear ${esc(m.cl.split(" ")[0])}, your family tree is ${m.tree}% complete. A few dates of birth and photographs are all that is missing — and the record you build now is the one your grandchildren will read.</textarea></label>
+      <button class="btn full" type="submit">Send nudge</button>
+      <p class="tiny" style="margin-top:12px">Nudges are limited to one per fortnight per family.</p>
+    </form>`);
+}
+function feeSheet(ref){
+  const m = M(ref), fee = feeEst(m), vat = Math.round(fee*.15);
+  sheet(ref, "Fee estimate", `
+    <div class="card">
+      <div class="kv"><b>Gross estate</b><span>${money(m.val)}</span></div>
+      <div class="kv"><b>Executor's remuneration 3.5%</b><span>${money(fee)}</span></div>
+      <div class="kv"><b>VAT 15%</b><span>${money(vat)}</span></div>
+      <div class="kv"><b>Master's fees (capped)</b><span>${money(7000)}</span></div>
+      <div class="kv" style="border-top:1px solid var(--line);padding-top:12px">
+        <b style="color:var(--ink)">Total</b><span style="font-size:17px">${money(fee+vat+7000)}</span></div>
+    </div>
+    <p class="tiny" style="margin-top:13px">The prescribed tariff is 3.5% of gross assets plus 6% on income
+      collected after death. Fees are subject to the Master's approval on the L&amp;D account.</p>
+    <button class="btn full" style="margin-top:14px" data-act="nyi">Generate fee note</button>`);
+}
+
+/* ============================================================
+   11. INTERACTION  —  one delegated handler for the whole app
+   ============================================================ */
+const ACT = {
+  drawer, close: closeAll,
+  nyi: () => toast("Demonstration build — this action is not wired to a live system"),
+  switch(){ S.mode = isAdmin() ? "client" : "admin"; save(); closeAll();
+    toast(isAdmin() ? "Practice console" : "Client perspective");
+    go(isAdmin() ? "#/a" : "#/"); },
+  signout(){ closeAll(); toast("Signed out — reopening the demonstration"); setTimeout(()=>{
+    $("#splash").classList.remove("off"); setTimeout(()=>{ go("#/"); $("#splash").classList.add("off"); },1400); },500); },
+  reset(){ if(confirm("Restore the sample estate and discard your changes?")) reset(); },
+  install(){ if(window._bip){ window._bip.prompt(); } else
+    toast("Use your browser menu › Add to Home Screen to install"); },
+
+  /* language */
+  lang(){ $("#drawer").classList.remove("on"); drawerOpen = false; langSheet(); },
+  setlang(c){ setLang(c); },
+  zsl(){ $("#drawer").classList.remove("on"); drawerOpen = false; zslSheet(); },
+  "zsl-toggle"(){ S.a11y.zsl = !S.a11y.zsl;
+    const m = S.matters.find(x=>x.ref===S.estate.ref); if(m) m.zsl = S.a11y.zsl;
+    S.activity.unshift({on:"2026-07-30T08:50",w:"System",
+      x:(S.a11y.zsl?"ZSL interpreter requested on ":"ZSL interpreter no longer required on ")+S.estate.ref});
+    save(); zslSheet(); paintCtx();
+    toast(S.a11y.zsl?"Noted — an interpreter will be booked for every appointment":"Interpreter request removed"); },
+  "zsl-written"(){ S.a11y.written = !S.a11y.written; save(); zslSheet();
+    toast(S.a11y.written?"We will write, not telephone, unless you ask":"Preference removed"); },
+  "zsl-plain"(){ S.a11y.plain = !S.a11y.plain; save(); zslSheet();
+    toast(S.a11y.plain?"Plain-language mode noted on your file":"Plain-language mode off"); },
+  "translate-vol"(){ closeAll();
+    toast("Thank you — our office will contact you about reviewing the translation"); },
+  "translate-export"(){
+    const d = DICT[S.lang]||{}, keys = CATALOGUE;
+    const rows = [["english_source","translation_"+S.lang,"reviewed_by","date"]]
+      .concat(keys.map(k=>[k, d[k]||"", "", ""]));
+    const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+    download("chingono-strings-"+S.lang+".csv", csv);
+    toast(keys.filter(k=>!d[k]).length+" strings still to translate"); },
+  langnote(ref){ const m = M(ref);
+    sheet(ref, "Language of the family", `
+      <div class="card">
+        <div class="kv"><b>Corresponds in</b><span>${esc(m.lang||"English")}</span></div>
+        <div class="kv"><b>Interpreter</b><span>${m.zsl?"Zimbabwean Sign Language":"Not required"}</span></div>
+        <div class="kv"><b>Portal interface</b><span>${esc(m.lang||"English")}</span></div>
+        <div class="kv"><b>Legal documents</b><span>English + interpretation</span></div>
+      </div>
+      <p class="small" style="margin:14px 0 0">Every letter, telephone call and appointment on this matter
+        should be in ${esc(m.lang||"English")}. The Liquidation &amp; Distribution account remains in English
+        as lodged with the Master, and we interpret it for the family at no charge.</p>
+      <div class="row" style="gap:8px;margin-top:15px;flex-wrap:wrap">
+        <button class="btn sm" data-act="nyi">Book an interpreter</button>
+        <button class="btn ghost sm" data-act="nyi">Order a sworn translation</button>
+      </div><div style="height:8px"></div>`); },
+
+  /* family tree */
+  ftab(v){ S.ftab = v; save(); render(); },
+  "tz+"(){ zoomBy(1.25); }, "tz-"(){ zoomBy(.8); }, tfit: fitTree,
+  person(id){ openPerson(id); },
+  "edit-person"(id){ editPerson(id); },
+  "add-rel"(id){ addRelative(id); },
+  invite(id){ inviteFamily(id||"p3"); },
+  photo(id){ pickPhoto(id); },
+  "story-new"(id){ newStory(id||"p1"); },
+  story(id){ const s = S.stories.find(x=>x.id===id); if(!s) return;
+    sheet("Memory · "+(P(s.p)?P(s.p).n:""), esc(s.t),
+      `<p class="body" style="margin:0 0 16px;font-size:15px;color:var(--ink-3)">${esc(s.x)}</p>
+       <div class="tiny">Recorded by ${esc(s.by)} on ${fmtDate(s.on)}</div>
+       <div class="rule" style="margin:18px 0 14px"></div>
+       <button class="btn ghost full sm" data-act="person" data-arg="${s.p}">Open ${esc(P(s.p)?P(s.p).n.split(" ")[0]:"")}'s page</button>`); },
+
+  /* documents & assets */
+  doc(id){ openDoc(id); },
+  "doc-upload"(id){ uploadDoc(id); },
+  sign(id){ const d = S.docs.find(x=>x.id===id); if(!d) return;
+    d.st = "ok"; d.on = "2026-07-30"; d.d = "Signed electronically by "+S.user.name;
+    const t = S.tasks.find(t=>/Inventory/.test(t.n)); if(t) t.st = "done";
+    save(); closeAll(); render(); toast("Signed. A copy has gone to your practitioner."); },
+  asset(id){ openAsset(id); },
+  "asset-new": newAsset,
+  will(){ sheet("Executed 14 June 2021", "Your <em>will</em>", `
+      <div class="card"><div class="kv"><b>Testator</b><span>${esc(S.estate.deceased)}</span></div>
+        <div class="kv"><b>Signed</b><span>${fmtDate(S.estate.willDate)}</span></div>
+        <div class="kv"><b>Witnesses</b><span>2 · both traced</span></div>
+        <div class="kv"><b>Executor nominated</b><span>${esc(S.user.name)}</span></div>
+        <div class="kv"><b>Residue</b><span>Five children, per stirpes</span></div>
+        <div class="kv"><b>Special bequests</b><span style="max-width:20ch;font-size:12.5px">Goat flock to the widow by usufruct; tractor to Simba Moyo</span></div></div>
+      <p class="small" style="margin:15px 0 0">The will was accepted by the Master without query.
+        A certified copy is in your documents.</p>
+      <div class="row" style="gap:8px;margin-top:15px">
+        <a class="btn sm" href="#/documents" data-act="close">Open documents</a>
+        <button class="btn ghost sm" data-act="tochat">Ask a question</button></div>`); },
+
+  /* tasks */
+  task(id){ openTask(id); },
+  tick(id){ const t = S.tasks.find(x=>x.id===id); if(!t) return;
+    t.st = t.st==="open" ? "done" : "open"; save(); closeAll(); render();
+    toast(t.st==="done" ? "Marked complete — thank you" : "Reopened"); buzz(14); },
+  remind(){ toast("Weekly WhatsApp reminders enabled for +27 82 555 0147"); },
+  askabout(id){ const t = S.tasks.find(x=>x.id===id);
+    S.msgs.push({who:"me",at:"2026-07-30T08:12",x:"May I ask about: "+t.n+"?"});
+    save(); closeAll(); go("#/messages"); toast("Question sent to your practitioner"); },
+
+  /* support */
+  tochat(){ closeAll(); go("#/messages"); },
+  callback(){ toast("Call-back requested — we will telephone within the hour"); closeAll(); },
+  faq(i){ const f = [["How long does an estate take?","Six to eighteen months is normal for a solvent estate with immovable property. Our own average over the last three years is nine months and eleven days. Livestock and cross-border assets add time; a complete family tree takes time off."],
+      ["Can I sell the farm before the estate is closed?","Not before the Liquidation & Distribution account has been confirmed by the Master, because until then the property does not belong to the heirs. Where there is urgency — a buyer who will not wait, or land that cannot be worked — we apply to the Master for consent, which is usually granted where all heirs agree in writing."],
+      ["Who pays the estate's debts?","The estate does, from its own assets, before anything is distributed. Heirs are not personally liable. If the estate cannot pay, it is administered as insolvent and creditors are paid in a statutory order of preference."],
+      ["What if an heir cannot be found?","Their share is paid into the Guardian's Fund at the Master's office, where it earns interest and waits for them. It is never forfeited. This is one reason we press so hard on the family tree — a complete tree means fewer heirs we cannot trace."]][+i];
+    sheet("Frequently asked", esc(f[0]), `<p class="body" style="font-size:15px;margin:0">${esc(f[1])}</p>
+      <button class="btn ghost full" style="margin-top:18px" data-act="tochat">Ask something else</button>`); },
+  read(t){ const r = S.reads.find(x=>x.t===t); if(!r) return;
+    sheet(r.k+" · "+r.min+" min read", esc(r.t), `
+      <div class="tiny" style="margin-bottom:14px">${fmtDate(r.on)} · ${esc(S.firm.name)}</div>
+      <p class="body" style="font-size:15px;color:var(--ink-3)">${esc(r.x)}</p>
+      <p class="body">${esc(r.x)} We set out below what this means in practice, the documents involved, and the
+        questions our clients most often ask us at this point in the administration.</p>
+      <div class="quote" style="margin:18px 0">The law is not complicated. It is only unfamiliar. Our work is to
+        make it familiar to you.</div>
+      <p class="body">Should you wish to discuss how this applies to your own matter, your practitioner is
+        ${esc(S.estate.attorney)} and she is reachable in the Messages section of this app.</p>
+      <button class="btn ghost full" style="margin-top:8px" data-act="tochat">Discuss this with us</button>`); },
+
+  /* notifications & search */
+  alerts(){ S.seenAlerts = true; save(); paintCtx();
+    sheet("Recent", "Notifications", `
+      <div class="list plain">${S.notifs.map(n=>`<div class="item" style="padding-left:0;padding-right:0">
+        <span class="ic" style="border-color:var(--line)">${ico("bell",16)}</span>
+        <span class="tx"><b>${esc(n.t)}</b><s>${esc(n.d)} · ${ago(n.on)}</s></span>
+        <span class="tag ${n.k}">·</span></div>`).join("")}</div>
+      <button class="btn ghost full sm" style="margin-top:14px" data-act="nyi">Notification settings</button>`); },
+  search(){ sheet("Everything on file", "Search", `
+      <input class="inp" id="q" placeholder="Search assets, documents, people, matters" autofocus>
+      <div id="qr" style="margin-top:14px"><p class="tiny">Try “livestock”, “Rutendo”, “inventory” or “Mazowe”.</p></div>`);
+    setTimeout(()=>{ const q = $("#q"); if(!q) return; q.focus();
+      q.oninput = () => {
+        const v = q.value.trim().toLowerCase();
+        if(v.length<2){ $("#qr").innerHTML = `<p class="tiny">Keep typing…</p>`; return; }
+        const hits = [
+          ...S.people.filter(p=>p.n.toLowerCase().includes(v)).map(p=>({t:p.n,s:"Family · "+(p.role||""),a:"person",g:p.id})),
+          ...S.assets.filter(a=>(a.n+a.d).toLowerCase().includes(v)).map(a=>({t:a.n,s:"Asset · "+kmoney(a.v),a:"asset",g:a.id})),
+          ...S.docs.filter(d=>(d.n+d.d).toLowerCase().includes(v)).map(d=>({t:d.n,s:"Document · "+d.k,a:"doc",g:d.id})),
+          ...S.herds.filter(h=>(h.n+h.breed+h.zone).toLowerCase().includes(v)).map(h=>({t:h.n,s:"Livestock · "+h.cnt+" head",a:"herd",g:h.id})),
+          ...S.tasks.filter(t=>t.n.toLowerCase().includes(v)).map(t=>({t:t.n,s:"Task · due "+fmtShort(t.due),a:"task",g:t.id})),
+          ...S.matters.filter(m=>(m.est+m.cl+m.ref).toLowerCase().includes(v)).map(m=>({t:m.est,s:"Matter · "+m.ref,a:"matter",g:m.ref}))
+        ].slice(0,14);
+        $("#qr").innerHTML = hits.length ? `<div class="list">${hits.map(h=>itemRow({t:h.t,s:h.s,act:h.a,arg:h.g})).join("")}</div>`
+          : `<div class="empty"><div class="small">Nothing found for “${esc(v)}”.</div></div>`;
+      }; },80); },
+  herd(id){ openHerd(id); },
+  "move-new"(id){ newMovement(id); },
+
+  /* admin */
+  matter(ref){ closeAll(); go("#/a/matter/"+encodeURIComponent(ref)); },
+  mfilter(v){ S.mfilter = v; save(); render(); },
+  "matter-new"(){ toast("New matter intake is handled by the practice's front office"); },
+  "stage+"(ref){ const m = M(ref); if(m.stage<10){ m.stage++; m.st = STAGES[m.stage-1]==="Closed"?"Closed":m.st;
+    S.activity.unshift({on:"2026-07-30T08:20",w:"G. Chingono",x:"Advanced "+ref+" to stage "+m.stage});
+    if(ref===S.estate.ref){ const i = S.estate.steps.findIndex(s=>s.s==="now");
+      if(i>=0){ S.estate.steps[i].s="done"; S.estate.steps[i].on="2026-07-30";
+        if(S.estate.steps[i+1]) S.estate.steps[i+1].s="now"; } }
+    save(); render(); toast("Stage advanced · client notified"); } },
+  "stage-"(ref){ const m = M(ref); if(m.stage>1){ m.stage--; save(); render(); toast("Stage stepped back"); } },
+  thread(ref){ openThread(ref); },
+  note(ref){ fileNote(ref); },
+  reqdoc(ref){ requestDoc(ref); },
+  nudge(ref){ nudgeFamily(ref); },
+  fee(ref){ feeSheet(ref); },
+  approve(n){ S.queue = S.queue.filter(q=>q.n!==n);
+    S.activity.unshift({on:"2026-07-30T08:24",w:"G. Chingono",x:"Accepted “"+n+"”"});
+    save(); render(); toast("Accepted and filed"); },
+  return(n){ S.queue = S.queue.filter(q=>q.n!==n);
+    S.activity.unshift({on:"2026-07-30T08:25",w:"G. Chingono",x:"Returned “"+n+"” to the client"});
+    save(); render(); toast("Returned to the client with reasons"); },
+  review(n){ toast("Opening “"+n+"” for review"); },
+  chase(n){ toast("Reminder sent for “"+n+"”"); },
+  export(){ const rows = [["Reference","Estate","Client","Stage","Status","Gross","Practitioner"],
+      ...S.matters.map(m=>[m.ref,m.est,m.cl,m.stage,m.st,m.val,m.att])];
+    const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+    download("chingono-practice-register.csv", csv);
+    toast("Register exported"); },
+  gonav(r){ closeAll(); S.mode = "client"; save(); go(r); toast("Client view · read-only for the practice"); }
+};
+
+document.addEventListener("click", e=>{
+  const nav = e.target.closest("[data-nav]");
+  if(nav){ const r = nav.getAttribute("data-nav");
+    if(r==="__more") drawer(); else { closeAll(); go(r); } buzz(); return; }
+  const el = e.target.closest("[data-act]");
+  if(!el) return;
+  const a = el.getAttribute("data-act"), arg = el.getAttribute("data-arg");
+  if(ACT[a]){
+    if(el.tagName!=="A") e.preventDefault();
+    ACT[a](arg);
+  }
+});
+$("#drawer").addEventListener("click", e=>{ if(e.target.closest("a[href]")) setTimeout(closeAll,120); });
+
+/* ---------- forms ---------- */
+const FORM = {
+  person(d, pid){ const p = P(pid);
+    ["n","b","d","idNo","tel","email","note"].forEach(k=>{ if(d[k]!==undefined) p[k] = d[k] || undefined; });
+    save(); closeAll(); render(); toast("Record updated · your practitioner has been notified"); },
+
+  rel(d, pid){
+    const np = {id:uid("p"), n:d.n.trim(), s:d.s, b:d.b||undefined, d:d.d||undefined,
+                role:{child:"Child",spouse:"Spouse or partner",sibling:"Sibling",parent:"Parent"}[d.rel]};
+    S.people.push(np);
+    if(d.rel==="spouse"){
+      const ex = ownUnions(pid)[0];
+      if(ex && !ex.b) ex.b = np.id; else S.unions.push({id:uid("n"),a:pid,b:np.id,m:true,kids:[]});
+    } else if(d.rel==="child"){
+      let u = ownUnions(pid)[0];
+      if(!u){ u = {id:uid("n"),a:pid,b:null,m:false,kids:[]}; S.unions.push(u); }
+      u.kids.push(np.id);
+    } else if(d.rel==="sibling"){
+      const u = childUnion(pid);
+      if(u) u.kids.push(np.id); else { const nu={id:uid("n"),a:np.id,b:null,m:false,kids:[]}; S.unions.push(nu); }
+    } else { /* parent */
+      const u = childUnion(pid);
+      if(u){ if(!u.b) u.b = np.id; else u.kids = u.kids; }
+      else S.unions.push({id:uid("n"),a:np.id,b:null,m:false,kids:[pid]});
+    }
+    S.activity.unshift({on:"2026-07-30T08:30",w:"System",x:np.n+" added to the Moyo family tree"});
+    const m = M(S.estate.ref); if(m) m.tree = treeScore();
+    save(); closeAll(); render();
+    toast(np.n.split(" ")[0]+" added — add a photograph next?"); },
+
+  invite(d){ S.invites.push({id:uid("i"), to:d.to.trim(), p:d.p, on:"2026-07-30", s:"pending"});
+    save(); closeAll(); render(); toast("Invitation sent to "+d.to); },
+
+  story(d){ S.stories.push({id:uid("s"), p:d.p, t:d.t.trim(), x:d.x.trim(),
+      by:d.by||S.user.name, on:"2026-07-30"});
+    S.activity.unshift({on:"2026-07-30T08:32",w:"System",x:"New memory recorded: “"+d.t+"”"});
+    save(); closeAll(); render(); toast("Memory kept. Thank you — this is how a family stays whole."); },
+
+  upload(d, id){
+    if(id){ const doc = S.docs.find(x=>x.id===id);
+      doc.st = "ok"; doc.on = "2026-07-30"; doc.sz = "1.1 MB"; doc.d = "Uploaded by "+S.user.name;
+      const t = S.tasks.find(t=>t.n.includes("certified ID")||t.n.includes("Upload certified"));
+      if(t) t.st = "done";
+    } else {
+      S.docs.push({id:uid("d"), n:d.n, d:"Uploaded by "+S.user.name, k:d.k, st:"pending",
+        on:"2026-07-30", sz:"1.1 MB"});
+      S.queue.unshift({ref:S.estate.ref, n:d.n, cl:S.user.name, on:"2026-07-30", k:d.k});
+    }
+    save(); closeAll(); render(); toast("Uploaded — with your practitioner for review"); },
+
+  asset(d){ S.assets.push({id:uid("a"), k:d.k, n:d.n, d:d.d||"Reported by the family",
+      v:+d.v||0, st:"Unverified", ic:"wallet"});
+    save(); closeAll(); render(); toast("Thank you — we will verify and value it"); },
+
+  msg(d, _, form){ if(!d.x.trim()) return;
+    S.msgs.push({who:"me", at:"2026-07-30T08:35", x:d.x.trim()});
+    save(); render();
+    setTimeout(()=>{ S.msgs.push({who:"them", n:S.estate.attorney, at:"2026-07-30T08:36",
+      x:"Thank you Mr Moyo — noted. I will come back to you before the end of the day."});
+      save(); if(S.route==="#/messages") render(); toast("Reply from "+S.estate.attorney); }, 2600); },
+
+  move(d){ const h = S.herds.find(x=>x.id===d.h); if(!h) return;
+    const q = parseInt(d.q,10)||0, per = Math.round(h.val/h.cnt);
+    h.cnt = Math.max(0, h.cnt + q); h.val = Math.max(0, h.cnt*per);
+    h.moves.unshift({on:"2026-07-30", t:d.t, n:(d.n||"Recorded by "+S.user.name)+(q?" ("+(q>0?"+":"")+q+" head)":"")});
+    const a = S.assets.find(x=>x.k==="Livestock");
+    if(a){ a.v = herdValue(); a.d = herdTotal()+" animals · see register"; }
+    save(); closeAll(); render(); toast("Register updated · "+herdTotal()+" animals"); },
+
+  reply(d, ref){ const m = M(ref); if(m) m.msgs = 0;
+    if(ref===S.estate.ref) S.msgs.push({who:"them", n:S.admin.name, at:"2026-07-30T08:40", x:d.x.trim()});
+    S.activity.unshift({on:"2026-07-30T08:40",w:"G. Chingono",x:"Replied to "+(m?m.cl:"client")+" on "+ref});
+    save(); closeAll(); render(); toast("Reply sent"); },
+
+  note(d, ref){ const m = M(ref);
+    m.notes = [{on:"2026-07-30T08:42", w:d.w, x:d.x.trim()}, ...(m.notes||[])];
+    S.activity.unshift({on:"2026-07-30T08:42",w:d.w,x:"File note added to "+ref});
+    save(); closeAll(); render(); toast("Note saved to the file"); },
+
+  reqdoc(d, ref){ const m = M(ref); m.docs++;
+    if(ref===S.estate.ref){
+      S.docs.push({id:uid("d"), n:d.n, d:d.why||"Requested by your practitioner", k:"Identity",
+        st:"missing", on:"", sz:""});
+      S.tasks.push({id:uid("t"), n:"Provide: "+d.n, d:d.why||"Requested by your practitioner",
+        due:d.due, who:"client", st:"open", pri:"high"});
+    }
+    S.activity.unshift({on:"2026-07-30T08:44",w:"G. Chingono",x:"Requested “"+d.n+"” on "+ref});
+    save(); closeAll(); render(); toast("Request sent to "+m.cl); },
+
+  nudge(d, ref){ const m = M(ref);
+    S.activity.unshift({on:"2026-07-30T08:46",w:"G. Chingono",x:"Family tree nudge sent on "+ref+" ("+d.ch+")"});
+    if(ref===S.estate.ref) S.notifs.unshift({t:"Your family tree needs a few details",d:"From "+S.admin.name,
+      on:"2026-07-30T08:46",k:"bronze"});
+    save(); closeAll(); render(); toast("Nudge sent to "+m.cl.split(" ")[0]+"'s family"); }
+};
+document.addEventListener("submit", e=>{
+  const f = e.target.closest("[data-form]");
+  if(!f) return;
+  e.preventDefault();
+  const kind = f.getAttribute("data-form"), arg = f.getAttribute("data-arg") || "";
+  const d = {};
+  [...f.elements].forEach(el=>{ if(el.name) d[el.name] = el.value; });
+  if(FORM[kind]) FORM[kind](d, arg, f);
+  if(kind==="msg") f.reset();
+});
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeAll(); });
+
+/* ============================================================
+   12. PWA  —  offline, install, boot
+   ============================================================ */
+window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); window._bip = e; });
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{ /* file:// or no https — app still runs */ });
+  });
+}
+/* a quiet nod to the Ornithology Society: an eagle crosses the screen once a session */
+function flight(){
+  const b = document.createElement("div");
+  b.className = "bird";
+  b.innerHTML = `<svg width="34" height="20" viewBox="0 0 34 20" fill="none" stroke="rgba(140,111,71,.55)"
+    stroke-width="1.1"><path d="M1 12c5 0 8-3 11-7s6-4 8-1 5 3 7 1"/></svg>`;
+  b.style.cssText += "left:-40px;top:"+(90+Math.random()*70)+"px;opacity:.9;transition:transform 9s linear,opacity 9s";
+  document.body.appendChild(b);
+  requestAnimationFrame(()=>{ b.style.transform = "translate("+(window.innerWidth+80)+"px,-40px)"; b.style.opacity="0"; });
+  setTimeout(()=>b.remove(), 9600);
+}
+
+/* boot — honour the language the phone is already set to */
+if(!S.lang){
+  const want = ((navigator.languages && navigator.languages.length ? navigator.languages
+    : [navigator.language||"en"])).map(x=>String(x).toLowerCase());
+  const hit = LANGS.find(l=>l.s!=="zsl" && want.some(w=>w===l.c.toLowerCase()||w.startsWith(l.c.toLowerCase()+"-")));
+  S.lang = hit ? hit.c : "en";
+}
+try{ document.documentElement.lang = S.lang; }catch(e){}
+if(!location.hash) location.hash = S.mode==="admin" ? "#/a" : "#/";
+render();
+window.addEventListener("resize", ()=>{ if(S.route==="#/family" && S.ftab==="tree") fitTree(); });
+setTimeout(()=>{ $("#splash").classList.add("off"); }, 1550);
+setTimeout(flight, 4200);
+console.log("%cChingono & Associates","font:600 12px sans-serif;letter-spacing:.2em","· Estate Managers · Isaiah 40:31");
+</script>
+</body>
+</html>
